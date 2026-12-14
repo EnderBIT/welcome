@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jessie, I love you!</title>
+<meta name="theme-color" content="#2a1a26">
+<meta name="description" content="For Jessie.">
+<style>
+  :root{
+    --ink:#fff8f4;
+    --dim:rgba(255,240,235,.74);
+    --faint:rgba(255,235,228,.42);
+    --rose:#ffb59f;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100svh;
+    background:#1b1118;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(24px,6vh,72px) clamp(20px,5vw,48px);
+    overflow:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 背景照片 + 缓慢推近 ---------- */
+  .bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+  }
+  .bg img{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1.06);
+    animation:drift 36s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  .bg-tall{display:none}
+  @media (max-aspect-ratio: 3/4){
+    .bg-wide{display:none}
+    .bg-tall{display:block}
+  }
+  @keyframes drift{
+    from{transform:scale(1.06) translate3d(0,0,0)}
+    to{transform:scale(1.16) translate3d(-1.2%,-1.6%,0)}
+  }
+
+  /* 压暗 + 暖色聚光，让文字站得住 */
+  .veil{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 50% 42%, rgba(28,12,22,.18) 0%, rgba(24,10,20,.52) 62%, rgba(16,6,14,.82) 100%),
+      linear-gradient(180deg, rgba(30,12,26,.30) 0%, rgba(60,26,44,.10) 45%, rgba(18,8,16,.55) 100%);
+  }
+
+  /* ---------- 飘落花瓣 ---------- */
+  .petals{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .petal{
+    position:absolute;
+    top:-8vh;
+    border-radius:60% 10% 60% 10%;
+    background:linear-gradient(140deg, rgba(255,214,204,.95), rgba(255,150,150,.55));
+    filter:blur(.3px);
+    opacity:0;
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes fall{
+    0%{opacity:0;transform:translate3d(0,-10vh,0) rotate(0deg)}
+    8%{opacity:.85}
+    50%{transform:translate3d(28px,50vh,0) rotate(180deg)}
+    90%{opacity:.6}
+    100%{opacity:0;transform:translate3d(-16px,112vh,0) rotate(380deg)}
+  }
+
+  /* ---------- 内容 ---------- */
+  main{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    max-width:760px;
+    width:100%;
+    will-change:transform;
+  }
+  /* 文字后面的柔光，把主体从照片里托起来 */
+  main::before{
+    content:"";
+    position:absolute;
+    left:50%;top:46%;
+    width:min(100vw,920px);
+    height:clamp(320px,52vh,520px);
+    transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side, rgba(255,168,138,.20), rgba(255,120,110,.10) 48%, transparent 72%);
+    filter:blur(14px);
+    z-index:-1;
+    pointer-events:none;
+  }
+
+  .kicker{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    font-size:11px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    text-transform:uppercase;
+    color:var(--faint);
+    margin:0 0 clamp(20px,3.4vh,30px);
+  }
+  .kicker::before,.kicker::after{
+    content:"";
+    width:clamp(24px,7vw,64px);
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,220,210,.55),transparent);
+  }
+
+  h1{margin:0;font-weight:400}
+
+  .line1{
+    display:block;
+    font-size:clamp(30px,6.4vw,58px);
+    font-weight:300;
+    letter-spacing:.03em;
+    line-height:1.1;
+    color:var(--ink);
+    text-shadow:0 2px 34px rgba(0,0,0,.35);
+  }
+
+  .line2{
+    display:block;
+    margin-top:clamp(6px,1.2vh,14px);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC","Noto Serif SC",serif;
+    font-style:italic;
+    font-size:clamp(46px,11.5vw,110px);
+    line-height:1.06;
+    letter-spacing:-.015em;
+    background:linear-gradient(100deg,#ffffff 0%,#ffe3d6 22%,#ffb49c 42%,#fff6ef 58%,#ffc7b3 78%,#ffffff 100%);
+    background-size:230% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 10px 42px rgba(255,146,116,.34));
+    animation:shimmer 11s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+  }
+
+  .sub{
+    margin:clamp(22px,3.6vh,34px) 0 0;
+    font-size:clamp(14px,2.7vw,16.5px);
+    line-height:2;
+    letter-spacing:.16em;
+    text-indent:.16em;
+    color:rgba(255,244,238,.88);
+    font-weight:300;
+    text-shadow:0 1px 18px rgba(40,10,24,.55);
+  }
+
+  .heart{
+    margin:clamp(26px,4.4vh,42px) auto 0;
+    width:30px;height:30px;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .heart svg{
+    width:18px;height:18px;
+    display:block;
+    animation:beat 2.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 12px rgba(255,140,120,.75));
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    12%{transform:scale(1.22)}
+    24%{transform:scale(1)}
+    36%{transform:scale(1.14)}
+  }
+  .heart::after{
+    content:"";
+    position:absolute;inset:0;
+    border-radius:50%;
+    border:1px solid rgba(255,170,150,.5);
+    animation:ring 3.4s ease-out infinite;
+  }
+  @keyframes ring{
+    0%{transform:scale(.45);opacity:.85}
+    70%{opacity:0}
+    100%{transform:scale(1.9);opacity:0}
+  }
+
+  footer{
+    margin-top:clamp(20px,3vh,30px);
+    font-size:10.5px;
+    letter-spacing:.34em;
+    text-indent:.34em;
+    color:rgba(255,235,228,.30);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  /* ---------- 入场动画 ---------- */
+  .rise{
+    opacity:0;
+    transform:translateY(18px);
+    filter:blur(8px);
+    animation:rise .95s cubic-bezier(.22,.68,.28,1) forwards;
+  }
+  @keyframes rise{
+    to{opacity:1;transform:none;filter:blur(0)}
+  }
+  .d1{animation-delay:.15s}
+  .d2{animation-delay:.45s}
+  .d3{animation-delay:1.05s}
+  .d4{animation-delay:1.55s}
+  .d5{animation-delay:1.9s}
+  .d6{animation-delay:2.2s}
+
+  @media (max-width:520px){
+    .sub{letter-spacing:.1em;text-indent:.1em}
+    .kicker{letter-spacing:.34em;text-indent:.34em}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg img,.line2,.heart svg,.heart::after,.petal,.rise{animation:none !important}
+    .rise{opacity:1;transform:none;filter:none}
+    .petals{display:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <img class="bg-wide" src="bg-wide.jpg" alt="">
+    <img class="bg-tall" src="bg-tall.jpg" alt="" loading="lazy">
+  </div>
+
+  <div class="veil" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main>
+    <p class="kicker rise d1">to jessie</p>
+    <h1>
+      <span class="line1 rise d2">Jessie,</span>
+      <span class="line2 rise d3">I love you!</span>
+    </h1>
+    <p class="sub rise d4">遇见你之后，连黄昏都变得温柔。</p>
+
+    <div class="heart rise d5">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 20.7C12 20.7 3.6 15.7 3.6 9.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.4 2.8c0 6.3-8.4 11.3-8.4 11.3Z" fill="#ff9c86"/>
+      </svg>
+    </div>
+
+    <footer class="rise d6">2026</footer>
+  </main>
+
+<script>
+  (function () {
+    var box = document.getElementById('petals');
+    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var count = window.innerWidth < 560 ? 12 : 20;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('span');
+      var size = 6 + Math.random() * 9;
+      s.className = 'petal';
+      s.style.left = (Math.random() * 104 - 2) + '%';
+      s.style.width = size + 'px';
+      s.style.height = size * 1.25 + 'px';
+      s.style.animationDuration = (11 + Math.random() * 14).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
+      s.style.opacity = 0;
+      frag.appendChild(s);
+    }
+    box.appendChild(frag);
+
+    // 桌面端轻微视差
+    var main = document.querySelector('main');
+    if (main && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', function (e) {
+        var x = (e.clientX / window.innerWidth - 0.5) * 10;
+        var y = (e.clientY / window.innerHeight - 0.5) * 8;
+        main.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+        main.style.transition = 'transform .6s cubic-bezier(.22,.68,.28,1)';
+      }, { passive: true });
+    }
+  })();
+</script>
+</body>
+</html>
