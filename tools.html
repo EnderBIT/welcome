@@ -325,6 +325,8 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     }
   
+    .preview-banner { display: none; padding: 6px 14px; color: #f4d9b8; background: #285b52; text-align: center; font-size: 12px; letter-spacing: .03em; }
+    .preview-banner.show { display: block; }
     .today-card { text-align: left; }
     .today-kicker { margin: 0 0 4px; color: var(--terracotta); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
     .today-card h2 { margin: 0 0 6px; font: 700 27px/1.25 var(--serif); }
@@ -360,15 +362,37 @@
     .family-card small { color: var(--muted); font-size: 12px; }
     .family-card .photo-button { margin: -6px; width: calc(100% + 12px); }
     .mute-prominent { border-color: #e7c48e !important; color: #f4d9b8 !important; font-weight: 700; }
+    .fenfen-photo-button { position: relative; display: block; width: 100%; overflow: hidden; padding: 0; border: 0; border-radius: 17px 17px 0 0; color: inherit; background: transparent; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .fenfen-photo-button img { user-select: none; -webkit-user-drag: none; }
+    .fenfen-photo-button.is-patted { animation: fenfenPat .52s cubic-bezier(.2,.8,.3,1); }
+    .fenfen-paw-badge { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid rgba(255,250,241,.7); border-radius: 50%; background: rgba(23,63,59,.72); font-size: 18px; animation: fenfenPulse 2.4s ease-in-out infinite; pointer-events: none; }
+    .fenfen-photo-hint { position: absolute; z-index: 2; right: 12px; bottom: 10px; left: 12px; max-width: calc(100% - 24px); padding: 5px 9px; border-radius: 99px; color: #fffaf1; background: rgba(16,46,45,.68); font-size: 12px; line-height: 1.35; text-align: center; pointer-events: none; }
+    .fenfen-bubble { position: absolute; z-index: 4; top: 12px; left: 50%; max-width: calc(100% - 24px); padding: 7px 11px; border: 1px solid rgba(212,155,82,.5); border-radius: 13px; color: var(--green); background: rgba(255,250,241,.96); box-shadow: 0 8px 20px rgba(16,46,45,.18); font: 700 14px/1.35 var(--serif); text-align: center; opacity: 0; transform: translate(-50%, -8px) scale(.96); transition: opacity .28s ease, transform .28s ease; pointer-events: none; }
+    .fenfen-bubble::after { content: ""; position: absolute; bottom: -6px; left: 50%; width: 11px; height: 11px; border-right: 1px solid rgba(212,155,82,.5); border-bottom: 1px solid rgba(212,155,82,.5); background: rgba(255,250,241,.96); transform: translateX(-50%) rotate(45deg); }
+    .fenfen-bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); animation: fenfenBubbleIn .32s ease both; }
+    .fenfen-paw-stamp, .fenfen-heart-particle { position: absolute; z-index: 3; display: block; pointer-events: none; }
+    .fenfen-paw-stamp { color: #f4d9b8; font-size: 28px; line-height: 1; opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-12deg); animation: fenfenPawStamp .78s cubic-bezier(.2,.9,.3,1) forwards; }
+    .fenfen-heart-particle { color: #f4b3a1; font-size: 15px; line-height: 1; opacity: 0; animation: fenfenHeartFloat .95s ease-out forwards; }
+    @keyframes fenfenPat { 0%,100% { transform: scale(1) rotate(0); } 25% { transform: scale(.99) rotate(-.7deg); } 60% { transform: scale(1.015) rotate(.55deg); } }
+    @keyframes fenfenPulse { 0%,100% { transform: scale(1); opacity: .86; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes fenfenBubbleIn { from { opacity: 0; transform: translate(-50%, -8px) scale(.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    @keyframes fenfenPawStamp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-12deg); } 22% { opacity: .95; } 58% { opacity: .86; transform: translate(-50%, -50%) scale(1.15) rotate(4deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.03) rotate(0); } }
+    @keyframes fenfenHeartFloat { 0% { opacity: 0; transform: translate(-50%, 0) scale(.55); } 18% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(-50% + var(--heart-drift)), -54px) scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) {
+      .fenfen-photo-button, .fenfen-paw-badge, .fenfen-photo-button.is-patted, .fenfen-paw-stamp, .fenfen-heart-particle { animation: none !important; }
+      .fenfen-paw-stamp, .fenfen-heart-particle { display: none !important; }
+      .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transition: opacity .2s ease, transform .2s ease !important; }
+    }
     .back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 15px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; color: #f8f2e7; text-decoration: none; font-size: 14px; }
 </style>
 </head>
 <body data-page="tools">
   <a class="skip-link" href="#tools">跳到小工具</a>
   <div id="wechatBanner" class="wechat-banner">在微信里也能玩；如果声音或动画不顺，点右上角 … 在浏览器打开。</div>
+  <div id="previewBanner" class="preview-banner" aria-live="polite">预览模式 · 不影响 Jessie</div>
   <header class="hero">
     <div class="wrap">
-      <div class="topline"><a class="back-link" href="index.html">‹ 回小屋</a></div>
+      <div class="topline"><a class="back-link" href="index.html" data-preview-link>‹ 回小屋</a></div>
       <div class="hero-copy" style="margin-top:18px">
         <h1>Jessie 的小工具</h1>
         <p>想唱歌、想计划，或者只想让粉粉替你记一笔，都在这里。</p>
@@ -376,7 +400,6 @@
           <div class="sound-bar" aria-label="音乐与音效">
             <button class="mini-button sound-toggle mute-prominent" id="muteToggle" type="button" aria-pressed="false">🔊 声音开 · 点我静音</button>
             <button class="mini-button sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♪ 背景音乐：关</button>
-            <button class="mini-button sound-toggle" id="soundTest" type="button">🔔 试听一下</button>
             <span class="sound-status" id="soundStatus" aria-live="polite">默认有声：背景音乐会自动陪着你，不想听点静音。</span>
           </div>
       </div>
@@ -564,6 +587,9 @@
     function loadCoupons() { if (!couponData) { eval(decodeURIComponent(escape(atob('Y29uc3QgY291cG9uRGF0YSA9IFsKICAgICAgeyB0aXRsZTogJ+aNj+iEiuS4gOasoScsIGRlc2M6ICfmiYvms5XkuJPkuJrvvIzlipvluqblkKzkvaDnmoTvvIzmjY/liLDkvaDor7TlgZzkuLrmraLjgIInIH0sCiAgICAgIHsgdGl0bGU6ICcxMDAwIOWFgycsIGRlc2M6ICfmg7PkubDku4DkuYjoh6rlt7HlrprvvIzkuI3nlKjmiqXotKbvvIzlvIDlv4PlsLHlpb3jgIInIH0sCiAgICAgIHsgdGl0bGU6ICfliK7nl6fkuIDmrKEnLCBkZXNjOiAn6IKp6aKI5pS+5p2+5LiT5Zy677yM5Yiu5a6M5YaN57uZ5L2g5YCS5p2v54Ot5rC044CCJyB9LAogICAgICB7IHRpdGxlOiAn6Zmq5ZSx5q2MJywgZGVzYzogJ+S9oOWUseS4u+inku+8jOaIkeW8ueS8tOWlj++8jOWUseWIsOWwveWFtOS4uuatouOAgicgfSwKICAgICAgeyB0aXRsZTogJ+WBmueIseWBmueahOS6iycsIGRlc2M6ICfml7bpl7TlnLDngrnkvaDor7TkuobnrpfvvIzmiJHpmo/ml7blvoXlkb3jgIInIH0KICAgIF07'))).replace('const couponData =', 'couponData =')); } return couponData; }
 
     const STORAGE_PREFIX = 'jessie26_';
+    const PREVIEW = /(?:^|&)preview=fenfen2027(?:&|$)/.test(window.location.search.replace(/^\?/, ''));
+    const STORE_KEY_PREFIX = PREVIEW ? 'preview_' : '';
+    const scopedStoreKey = (key) => STORE_KEY_PREFIX + key;
     // localStorage 在部分微信/隐私模式下不可用：降级为内存存储，页面照常运行。
     const memoryStore = {};
     let storageOK = false;
@@ -575,15 +601,15 @@
     const store = {
       get(key, fallback) {
         try {
-          if (!storageOK) return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
-          const value = localStorage.getItem(STORAGE_PREFIX + key);
+          if (!storageOK) return Object.prototype.hasOwnProperty.call(memoryStore, scopedStoreKey(key)) ? memoryStore[scopedStoreKey(key)] : fallback;
+          const value = localStorage.getItem(STORAGE_PREFIX + scopedStoreKey(key));
           return value === null ? fallback : JSON.parse(value);
         } catch (error) { return fallback; }
       },
       set(key, value) {
-        memoryStore[key] = value;
+        memoryStore[scopedStoreKey(key)] = value;
         if (!storageOK) return;
-        try { localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value)); } catch (error) {}
+        try { localStorage.setItem(STORAGE_PREFIX + scopedStoreKey(key), JSON.stringify(value)); } catch (error) {}
       }
     };
     let openedDays = store.get('openedDays', []);
@@ -619,6 +645,18 @@
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
     const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+    function pageHref(page, query) {
+      const suffix = query || '';
+      if (!PREVIEW) return page + suffix;
+      return page + suffix + (suffix ? '&' : '?') + 'preview=fenfen2027';
+    }
+    function preservePreviewLinks() {
+      if (!PREVIEW) return;
+      $$('[data-preview-link]').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        if (href && href.indexOf('preview=') < 0) link.setAttribute('href', href + (href.indexOf('?') >= 0 ? '&' : '?') + 'preview=fenfen2027');
+      });
+    }
     function showToast(message) {
       const toast = $('#toast');
       toast.textContent = message;
@@ -627,11 +665,12 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
     function daysBetween(date) { return Math.ceil((date - todayStart) / 86400000); }
-    function isDayUnlocked(day) { return todayStart >= Date.UTC(2027, 0, day); }
+    function isDayUnlocked(day) { return PREVIEW || todayStart >= Date.UTC(2027, 0, day); }
 
     const START_DATE = Date.UTC(2027, 0, 1);
     const REVEAL_DATE = Date.UTC(2027, 0, 26);
     function todayItem() {
+      if (PREVIEW) return calendarItems.find((e) => e.day === 1) || null;
       if (todayStart < START_DATE || todayStart > Date.UTC(2027, 0, 31)) return null;
       const day = Math.round((todayStart - START_DATE) / 86400000) + 1;
       return calendarItems.find((e) => e.day === day) || null;
@@ -651,11 +690,15 @@
     }
     function renderToday() {
       const box = $('#todayCard'); if (!box) return;
+      if (PREVIEW) {
+        box.innerHTML = '<p class="today-kicker">预览中</p><h2>任选一格开始</h2>' +
+          '<p>31 格都已经准备好，想看哪一格就点哪一格；拆过的内容会留在下面的时间线里。</p>' +
+          '<button class="btn terracotta today-open" type="button" data-open-day="1">打开第 1 格</button>';
+        return;
+      }
       if (todayStart < START_DATE) {
         box.innerHTML = '<p class="today-kicker">粉粉在准备</p><h2>明天开始，每天一格</h2>' +
-          '<p>小屋已经收拾好了。明天再来，粉粉陪你拆第一格。</p>' +
-          '<button class="btn terracotta" type="button" id="todayPawBtn">先摸摸粉粉的爪子</button>';
-        $('#todayPawBtn').addEventListener('click', () => { sfxPaw(); sfxHeart(); celebrate(); showToast('粉粉：明天见，汪！'); });
+          '<p>先点一点上面的粉粉，她会回应你。明天再来拆第一格。</p>';
         return;
       }
       const item = todayItem();
@@ -675,7 +718,7 @@
     }
     function renderTimeline() {
       const box = $('#timelineList'); if (!box) return;
-      const past = calendarItems.filter((e) => isDayUnlocked(e.day) &&
+      const past = PREVIEW ? calendarItems : calendarItems.filter((e) => isDayUnlocked(e.day) &&
         (todayStart > Date.UTC(2027, 0, 31) || e.day < (todayItem() ? todayItem().day : 99)));
       const sec = $('#timelineSection');
       if (!past.length) { if (sec) sec.style.display = 'none'; return; }
@@ -765,7 +808,7 @@
     function showDay(day) {
       const item = calendarItems.find((entry) => entry.day === day);
       if (!item) return;
-      if (!isDayUnlocked(day)) { sfxLocked(); showToast('这一格还没到日子，明天再来'); return; }
+       if (!PREVIEW && !isDayUnlocked(day)) { sfxLocked(); showToast('这一格还没到日子，明天再来'); return; }
       const firstOpen = !openedDays.includes(day);
       if (firstOpen) { openedDays.push(day); store.set('openedDays', openedDays); }
       const dropped = firstOpen && collectFragment(day);
@@ -783,7 +826,7 @@
       if (item.type === 'song') openModal(songModal(item) + drop);
       if (item.type === 'dog') openModal('<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">粉粉的话 · 家里的向导</p><div id="dogSpot" class="dog-spot">' + imageTag(item.image, item.imageAlt) + '<strong>粉粉的真实照片</strong></div><p class="quote">“' + escapeHtml(item.quote) + '”</p><p>' + escapeHtml(item.note) + '</p><button id="dogLove" class="btn terracotta" type="button">点一下，粉粉冒爱心</button>' + drop);
       if (item.type === 'children') openModal('<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">孩子们的卡片 · 照片说明</p>' + imageTag(item.image, item.imageAlt) + '<div class="content-block"><strong>' + escapeHtml(item.note) + '</strong><br>' + escapeHtml(item.prompt) + '</div>' + drop);
-      if (item.type === 'travel') openModal('<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">旅行明信片 · ' + escapeHtml(item.place) + '</p><div class="content-block"><strong>建议：</strong>' + escapeHtml(item.days) + '<br><strong>预算：</strong>' + escapeHtml(item.budget) + '<br><strong>体力友好度：</strong>' + escapeHtml(item.energy) + '</div><p>' + escapeHtml(item.reason) + '</p><div class="inline-actions"><button class="btn terracotta" type="button" data-add-wish="' + escapeHtml(item.place) + '">加入心愿清单</button><a class="btn secondary" href="tools.html">去小工具看清单</a></div>' + drop);
+       if (item.type === 'travel') openModal('<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">旅行明信片 · ' + escapeHtml(item.place) + '</p><div class="content-block"><strong>建议：</strong>' + escapeHtml(item.days) + '<br><strong>预算：</strong>' + escapeHtml(item.budget) + '<br><strong>体力友好度：</strong>' + escapeHtml(item.energy) + '</div><p>' + escapeHtml(item.reason) + '</p><div class="inline-actions"><button class="btn terracotta" type="button" data-add-wish="' + escapeHtml(item.place) + '">加入心愿清单</button><a class="btn secondary" href="' + pageHref('tools.html') + '">去小工具看清单</a></div>' + drop);
       if (item.type === 'memory') openModal('<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">回忆碎片 · 我们走过的地方</p><button class="memory-card" type="button"><span class="front">' + (item.image ? imageTag(item.image, item.imageAlt) : '') + escapeHtml(item.front || '我们的回忆') + '<br><small>点一下翻面看这段话</small></span><span class="back">' + escapeHtml(item.prompt) + '</span></button>' + drop);
     }
     // 声音：全部 WebAudio 现场合成的原创旋律与音效，无外部音频文件、无版权歌曲录音。
@@ -914,6 +957,7 @@
     // 互动音效（克制音量）
     function sfxFlip() { playSweep(19, 12, .16, .11); }
     function sfxPaw() { playTone(16, .12, 'triangle', .15); playTone(21, .16, 'triangle', .15, .09); }
+    function sfxBoop() { playTone(7, .13, 'sine', .11); playTone(12, .2, 'triangle', .08, .045); }
     function sfxHeart() { playTone(12, .35, 'triangle', .12); playTone(16, .45, 'triangle', .11, .12); }
     function sfxSuccess() { [0, 4, 7, 12].forEach((semi, i) => playTone(semi + 12, .5, 'triangle', .15, i * .11)); }
     function sfxCelebrate() { [0, 4, 7, 12, 16, 19, 24].forEach((semi, i) => playTone(semi + 12, .65, 'triangle', .16, i * .1)); playTone(0, 1.1, 'triangle', .12, .1); }
@@ -944,17 +988,8 @@
         clearInterval(bgmTimer); bgmTimer = null;
         button.textContent = '♪ 背景音乐：关';
         button.setAttribute('aria-pressed', 'false');
-        if (!on) setSoundStatus('背景音乐已关。点「🔔 试听一下」可以测试声音。');
+        if (!on) setSoundStatus('背景音乐已关。');
       }
-    }
-    // 试听：明显三音琶音 + 状态反馈，帮用户确认手机到底有没有出声。
-    function soundTest() {
-      if (soundMuted) setMuted(false);
-      unlockAudio();
-      [12, 16, 19].forEach((semi, i) => playTone(semi, .7, 'triangle', .26, i * .18));
-      playTone(24, .9, 'sine', .1, .54);
-      setSoundStatus('声音已开，刚刚应该听到三声小铃铛。背景音乐也会自动陪着你，不想听点右边的静音。');
-      showToast('🔔 试听中：应该听到三声小铃铛');
     }
     function renderSoundToggles() {
       const mute = $('#muteToggle'); if (!mute) return;
@@ -967,7 +1002,6 @@
       if (masterGain) masterGain.gain.value = muted ? 0 : 1;
       if (muted) setBgm(false);
       renderSoundToggles();
-      if (!muted && bgmWanted && !bgmTimer) { unlockAudio(); setBgm(true); }
     }
     window.__jessieSound = {
       get muted() { return soundMuted; },
@@ -1128,8 +1162,96 @@
       area.remove();
     }
 
+    const fenfenPatDate = new Date(todayStart).toISOString().slice(0, 10);
+    let fenfenPats = store.get('fenfenPats', { date: fenfenPatDate, count: 0, lastPhrase: '' });
+    if (!fenfenPats || fenfenPats.date !== fenfenPatDate || typeof fenfenPats.count !== 'number') {
+      fenfenPats = { date: fenfenPatDate, count: 0, lastPhrase: '' };
+    }
+    const fenfenLines = [
+      '汪，今天也想你',
+      '摸摸头，烦恼走开',
+      '你来啦，我就安心了',
+      '今天也要慢慢来呀',
+      '收到你的温柔啦',
+      '把快乐分你一半',
+      '靠近一点，给你充电',
+      '好啦，尾巴摇起来了'
+    ];
+    const fenfenVisitLines = ['你来啦', '小屋给你留着灯', '又见到你啦'];
+    let fenfenBubbleTimer = null;
+    if (typeof fenfenPats.lastPhrase !== 'string') fenfenPats.lastPhrase = '';
+    function nextFenfenLine(lines) {
+      const previousIndex = lines.indexOf(fenfenPats.lastPhrase);
+      return previousIndex < 0 ? lines[0] : lines[(previousIndex + 1) % lines.length];
+    }
+    function fenfenPhrase(count) {
+      if (count === 5) return '第 5 次啦，今天的快乐有记录';
+      if (count === 10) return '第 10 次！你是最会摸摸的人';
+      if (count === 20) return '第 20 次，今天的爱心超标啦';
+      return nextFenfenLine(fenfenLines);
+    }
+    function showFenfenBubble(phrase, persist) {
+      const bubble = $('#fenfenBubble');
+      if (!bubble) return;
+      bubble.textContent = phrase;
+      bubble.classList.remove('show');
+      void bubble.offsetWidth;
+      bubble.classList.add('show');
+      clearTimeout(fenfenBubbleTimer);
+      fenfenBubbleTimer = setTimeout(() => bubble.classList.remove('show'), 4200);
+      if (persist) {
+        fenfenPats.lastPhrase = phrase;
+        store.set('fenfenPats', fenfenPats);
+      }
+    }
+    function initFenfenBubble() {
+      const bubble = $('#fenfenBubble');
+      if (!bubble) return;
+      bubble.textContent = fenfenPats.count > 0 ? nextFenfenLine(fenfenVisitLines) : '摸摸我';
+      bubble.classList.add('show');
+    }
+    function patFenfen(event) {
+      const photo = $('#fenfenPhoto');
+      if (!photo) return;
+      fenfenPats.count += 1;
+      const phrase = fenfenPhrase(fenfenPats.count);
+
+      const rect = photo.getBoundingClientRect();
+      let x = event && event.clientX ? event.clientX - rect.left : rect.width / 2;
+      let y = event && event.clientY ? event.clientY - rect.top : rect.height / 2;
+      x = Math.max(18, Math.min(rect.width - 18, x));
+      y = Math.max(18, Math.min(rect.height - 18, y));
+      const stamp = document.createElement('span');
+      stamp.className = 'fenfen-paw-stamp';
+      stamp.setAttribute('aria-hidden', 'true');
+      stamp.textContent = '🐾';
+      stamp.style.left = x + 'px';
+      stamp.style.top = y + 'px';
+      photo.appendChild(stamp);
+      sfxBoop();
+      showFenfenBubble(phrase, true);
+      setTimeout(() => stamp.remove(), 850);
+      for (let i = 0; i < 3; i += 1) {
+        const heart = document.createElement('span');
+        heart.className = 'fenfen-heart-particle';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.textContent = '♥';
+        heart.style.left = (x + (i - 1) * 13) + 'px';
+        heart.style.top = (y - 4 + i * 3) + 'px';
+        heart.style.setProperty('--heart-drift', ((i - 1) * 15 + Math.round(Math.random() * 8 - 4)) + 'px');
+        heart.style.animationDelay = (i * .045) + 's';
+        photo.appendChild(heart);
+        setTimeout(() => heart.remove(), 1250);
+      }
+      photo.classList.remove('is-patted');
+      void photo.offsetWidth;
+      photo.classList.add('is-patted');
+      setTimeout(() => photo.classList.remove('is-patted'), 650);
+      if (fenfenPats.count === 5 || fenfenPats.count === 10 || fenfenPats.count === 20) sfxHeart();
+    }
     function bindCommon() {
       if (/MicroMessenger/i.test(navigator.userAgent)) { const b = $('#wechatBanner'); if (b) b.classList.add('show'); }
+      preservePreviewLinks();
       fillAssets();
       $$('[data-photo-src]').forEach((button) => button.addEventListener('click', () => { sfxFlip(); openPhotoModal(button); }));
       $$('[data-child-card]').forEach((card) => card.addEventListener('click', () => { sfxHeart(); card.classList.toggle('is-flipped'); }));
@@ -1145,7 +1267,7 @@
         const preset = event.target.closest('[data-preset-key]');
         if (preset) {
           const style = preset.dataset.presetStyle.includes('摇滚') ? 'rock' : (preset.dataset.presetStyle.includes('民谣') ? 'folk' : 'lyric');
-          window.location.href = 'tools.html?key=' + encodeURIComponent(preset.dataset.presetKey) + '&style=' + style;
+           window.location.href = pageHref('tools.html', '?key=' + encodeURIComponent(preset.dataset.presetKey) + '&style=' + style);
         }
         const dog = event.target.closest('#dogLove');
         if (dog) { sfxPaw(); sfxHeart(); const spot = $('#dogSpot'); if (spot) spot.classList.add('wag'); showToast('粉粉冒出了三颗心，尾巴也摇起来了。'); setTimeout(() => { if (spot) spot.classList.remove('wag'); }, 1500); }
@@ -1155,7 +1277,8 @@
         if (addWish) addWishToList(addWish.dataset.addWish);
       });
       renderSoundToggles();
-      const st = $('#soundTest'); if (st) st.addEventListener('click', soundTest);
+      const fenfenPhoto = $('#fenfenPhoto');
+      if (fenfenPhoto) { initFenfenBubble(); fenfenPhoto.addEventListener('click', patFenfen); }
       const bg = $('#bgmToggle');
       if (bg) bg.addEventListener('click', () => {
         if (bgmTimer) { bgmWanted = false; setBgm(false); showToast('背景音乐关了。'); }
@@ -1170,6 +1293,8 @@
       });
       // 默认有声：打开即尝试自动播放 BGM（浏览器拦截时，首次触摸/点击自动开始）。
       if (bgmWanted && !soundMuted) { try { unlockAudio(); setBgm(true); } catch (error) {} }
+      const previewBanner = $('#previewBanner');
+      if (PREVIEW && previewBanner) previewBanner.classList.add('show');
     }
     function bindReveal() {
       renderPiano(); renderMemorialChoices(); renderRedeemCoupons(); fillAssets();
@@ -1198,7 +1323,8 @@
     let revealRendered = false;
     function renderReveal(force) {
       const sec = $('#revealSection'); if (!sec) return;
-      if (todayStart < REVEAL_DATE || (todayStart === REVEAL_DATE && !openedDays.includes(26))) { sec.style.display = 'none'; return; }
+      const revealUnlocked = PREVIEW ? openedDays.includes(26) : (todayStart > REVEAL_DATE || (todayStart === REVEAL_DATE && openedDays.includes(26)));
+      if (!revealUnlocked) { sec.style.display = 'none'; return; }
       sec.style.display = '';
       if (revealRendered) { renderRedeemCoupons(); return; }
       revealRendered = true;
