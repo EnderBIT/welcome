@@ -376,16 +376,19 @@
     .fenfen-bubble { position: absolute; z-index: 4; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 7px 11px; border: 1px solid rgba(212,155,82,.5); border-radius: 13px; color: var(--green); background: rgba(255,250,241,.96); box-shadow: 0 8px 20px rgba(16,46,45,.18); font: 700 14px/1.35 var(--serif); text-align: left; opacity: 0; transform: translateY(-8px) scale(.96); transition: opacity .28s var(--ease-out), transform .28s var(--ease-out); pointer-events: none; }
     .fenfen-bubble::after { content: ""; position: absolute; bottom: -6px; left: 24px; width: 11px; height: 11px; border-right: 1px solid rgba(212,155,82,.5); border-bottom: 1px solid rgba(212,155,82,.5); background: rgba(255,250,241,.96); transform: rotate(45deg); }
     .fenfen-bubble.show { opacity: 1; transform: translateY(0) scale(1); animation: fenfenBubbleIn .32s var(--ease-out) both; }
-    .fenfen-paw-stamp, .fenfen-heart-particle { position: absolute; z-index: 3; display: block; pointer-events: none; }
-    .fenfen-paw-stamp { color: #f4d9b8; font-size: 28px; line-height: 1; opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-12deg); animation: fenfenPawStamp .78s cubic-bezier(.2,.9,.3,1) forwards; }
-    .fenfen-heart-particle { color: #f4b3a1; font-size: 15px; line-height: 1; opacity: 0; animation: fenfenHeartFloat .95s ease-out forwards; }
+     .fenfen-paw-stamp, .fenfen-heart-particle, .fenfen-particle { position: absolute; z-index: 3; display: block; pointer-events: none; }
+     .fenfen-paw-stamp { color: #f4d9b8; font-size: 28px; line-height: 1; opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-12deg); animation: fenfenPawStamp .78s cubic-bezier(.2,.9,.3,1) forwards; }
+     .fenfen-heart-particle { color: #f4b3a1; font-size: 15px; line-height: 1; opacity: 0; animation: fenfenHeartFloat .95s ease-out forwards; }
+     .fenfen-particle { color: #f4b3a1; font-size: var(--particle-size, 17px); line-height: 1; opacity: 0; text-shadow: 0 1px 8px rgba(255,250,241,.8); animation: fenfenParticleFloat 1.18s cubic-bezier(.2,.75,.25,1) forwards; }
+     .fenfen-particle.is-gold { color: #f1bd3e; text-shadow: 0 0 12px rgba(255,220,95,.95); font-size: calc(var(--particle-size, 17px) + 4px); }
+     .fenfen-particle.is-combo { color: #ed6c99; animation-duration: 1.65s; }
     .fenfen-svg .ff-dog { transform-box: fill-box; transform-origin: center bottom; }
     .fenfen-svg .ff-body { transform-box: fill-box; transform-origin: center bottom; animation: ffBreath 3.2s ease-in-out infinite; }
     .fenfen-svg .ff-tail { transform-box: view-box; transform-origin: 278px 160px; animation: ffTailWag 3.1s ease-in-out infinite; }
     .fenfen-svg .ff-head { transform-box: view-box; transform-origin: 205px 125px; transform: translate(var(--head-x), var(--head-y)) rotate(var(--head-tilt)); transition: transform .32s var(--ease-out); }
     .fenfen-svg .ff-ear-l, .fenfen-svg .ff-ear-r { transform-box: view-box; animation: ffEarSway 4.6s ease-in-out infinite; }
-    .fenfen-svg .ff-ear-l { transform-origin: 153px 60px; animation-delay: -.4s; }
-    .fenfen-svg .ff-ear-r { transform-origin: 250px 57px; animation-delay: -.9s; }
+     .fenfen-svg .ff-ear-l { transform-origin: 158px 56px; animation-delay: -.4s; }
+     .fenfen-svg .ff-ear-r { transform-origin: 250px 56px; animation-delay: -.9s; }
     .fenfen-svg .ff-eye { transform-box: fill-box; transform-origin: center; animation: ffBlink 4.2s linear infinite; }
     .fenfen-svg .ff-eye-r { animation-delay: .12s; }
     .fenfen-svg .ff-eye-white { transform-box: fill-box; transform-origin: center; }
@@ -396,11 +399,20 @@
     .fenfen-mascot.is-stroking .fenfen-svg .ff-pupil { opacity: 0; }
     .fenfen-mascot.is-stroking .fenfen-svg .ff-happy-eye { display: block; }
     .fenfen-mascot.is-stroking .fenfen-svg .ff-ear-l, .fenfen-mascot.is-stroking .fenfen-svg .ff-ear-r { animation: ffEarLow .55s var(--ease-out) both; }
-    .fenfen-mascot.is-stroking .fenfen-svg .ff-tail { animation-duration: .72s; animation-iteration-count: infinite; }
+     .fenfen-mascot.is-stroking .fenfen-svg .ff-tail { animation-duration: .72s; animation-iteration-count: infinite; }
+     .fenfen-mascot.ff-rub .fenfen-svg .ff-head { transform: translate(calc(var(--head-x) + 3px), var(--head-y)) rotate(var(--head-tilt)); }
+     .fenfen-mascot.ff-squint .fenfen-svg .ff-eye { animation: none; }
+     .fenfen-mascot.ff-squint .fenfen-svg .ff-eye-white { transform: scaleY(.18); }
+     .fenfen-mascot.ff-squint .fenfen-svg .ff-pupil { opacity: 0; }
+     .fenfen-mascot.ff-squint .fenfen-svg .ff-happy-eye { display: block; }
+     .fenfen-mascot.ff-tail-fast .fenfen-svg .ff-tail { animation-duration: .72s; animation-iteration-count: infinite; }
+     .fenfen-mascot.ff-ears-low .fenfen-svg .ff-ear-l, .fenfen-mascot.ff-ears-low .fenfen-svg .ff-ear-r { animation: ffEarLow .55s var(--ease-out) both; }
+     .fenfen-mascot.is-excited .fenfen-svg .ff-tail { animation-duration: .5s; animation-iteration-count: infinite; }
+     .fenfen-mascot.is-excited .fenfen-svg .ff-dog { animation: ffExcited .42s ease-in-out infinite; }
     .fenfen-mascot.is-patted .fenfen-svg .ff-dog { animation: ffJump .45s var(--ease-out) both; }
     .fenfen-mascot.is-patted .fenfen-svg .ff-paw { transform-box: view-box; transform-origin: 247px 139px; animation: ffWave .6s var(--ease-out) both; }
     .tools-hero-heading { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: start; }
-    .tools-fenfen { width: 92px; height: 58px; margin-top: 3px; overflow: visible; border-radius: 12px; }
+    .tools-fenfen { position: relative; z-index: 6; width: 92px; height: 58px; margin-top: 3px; overflow: visible; border-radius: 12px; }
     .tools-fenfen .fenfen-svg { width: 92px; height: 58px; }
     .tools-fenfen .fenfen-bubble { top: -7px; right: 0; left: auto; max-width: 170px; width: max-content; padding: 4px 7px; font-size: 11px; }
     .tools-fenfen .fenfen-bubble::after { right: 20px; left: auto; }
@@ -414,17 +426,19 @@
     @keyframes fenfenPulse { 0%,100% { transform: scale(1); opacity: .86; } 50% { transform: scale(1.08); opacity: 1; } }
     @keyframes fenfenBubbleIn { from { opacity: 0; transform: translateY(-8px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes fenfenPawStamp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-12deg); } 22% { opacity: .95; } 58% { opacity: .86; transform: translate(-50%, -50%) scale(1.15) rotate(4deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.03) rotate(0); } }
-    @keyframes fenfenHeartFloat { 0% { opacity: 0; transform: translate(-50%, 0) scale(.55); } 18% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(-50% + var(--heart-drift)), -54px) scale(1.12); } }
+     @keyframes fenfenHeartFloat { 0% { opacity: 0; transform: translate(-50%, 0) scale(.55); } 18% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(-50% + var(--heart-drift)), -54px) scale(1.12); } }
+     @keyframes fenfenParticleFloat { 0% { opacity: 0; transform: translate(-50%, 5px) scale(.55) rotate(-9deg); } 18% { opacity: .95; } 100% { opacity: 0; transform: translate(calc(-50% + var(--particle-drift)), -72px) scale(1.08) rotate(14deg); } }
     @keyframes ffBreath { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(1px) scaleY(.985); } }
     @keyframes ffTailWag { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(5deg); } }
     @keyframes ffEarSway { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(2.5deg); } }
     @keyframes ffEarLow { from { transform: rotate(0); } to { transform: rotate(8deg) translateY(3px); } }
     @keyframes ffBlink { 0%,91%,100% { transform: scaleY(1); } 93.5%,96% { transform: scaleY(.08); } }
     @keyframes ffJump { 0% { transform: translateY(0); } 35% { transform: translateY(-10px); } 68% { transform: translateY(2px); } 100% { transform: translateY(0); } }
-    @keyframes ffWave { 0% { transform: rotate(0); } 30% { transform: rotate(-18deg); } 58% { transform: rotate(12deg); } 100% { transform: rotate(0); } }
+     @keyframes ffWave { 0% { transform: rotate(0); } 30% { transform: rotate(-18deg); } 58% { transform: rotate(12deg); } 100% { transform: rotate(0); } }
+     @keyframes ffExcited { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(1deg); } }
     @media (prefers-reduced-motion: reduce) {
-      .fenfen-photo-button, .fenfen-paw-badge, .fenfen-photo-button.is-patted, .fenfen-paw-stamp, .fenfen-heart-particle { animation: none !important; }
-      .fenfen-paw-stamp, .fenfen-heart-particle { display: none !important; }
+       .fenfen-photo-button, .fenfen-paw-badge, .fenfen-photo-button.is-patted, .fenfen-paw-stamp, .fenfen-heart-particle, .fenfen-particle { animation: none !important; }
+       .fenfen-paw-stamp, .fenfen-heart-particle, .fenfen-particle { display: none !important; }
       .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transition: opacity .2s ease, transform .2s ease !important; }
       .fenfen-svg .ff-body, .fenfen-svg .ff-tail, .fenfen-svg .ff-ear-l, .fenfen-svg .ff-ear-r, .fenfen-svg .ff-eye, .fenfen-mascot.is-patted .fenfen-svg .ff-dog, .fenfen-mascot.is-patted .fenfen-svg .ff-paw { animation: none !important; }
       .fenfen-svg .ff-head, .fenfen-svg .ff-pupil { transform: none !important; transition: none !important; }
@@ -513,7 +527,7 @@
        .toast, .toast.show { transform: translate(-50%, 0); transition: opacity 180ms ease !important; }
        .fragment-drop { animation: none !important; opacity: 1; transform: none; }
        .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transform: translateY(0) scale(1); transition: opacity 180ms ease !important; }
-       .fenfen-paw-stamp, .fenfen-heart-particle { display: block !important; animation: none !important; opacity: .7; }
+        .fenfen-paw-stamp, .fenfen-heart-particle, .fenfen-particle { display: block !important; animation: none !important; opacity: .7; }
      }
  </style>
 </head>
@@ -556,57 +570,64 @@
   <path d="M82 210c26-17 57-19 86-12 34 8 67 7 101-2 29-8 58-5 77 12-23 18-55 23-91 19-42-4-77-2-112 2-28 3-48-2-61-19z" fill="#e89c8c" opacity=".52"/>
   <g class="ff-dog">
     <g class="ff-tail">
-      <path d="M278 158c31-15 61-7 61 18 0 20-22 35-42 27-13-5-16-17-7-25 8-7 20-6 29 1" fill="none" stroke="#b77945" stroke-width="16" stroke-linecap="round"/>
-      <path d="M319 178c10 3 13 10 7 17-4 5-10 8-16 8" fill="none" stroke="#fff8ed" stroke-width="16" stroke-linecap="round"/>
+      <path d="M276 163c31-18 66-10 70 17 4 25-22 43-47 34-15-5-19-18-9-28 9-9 24-8 34 1" fill="none" stroke="#7c4526" stroke-width="21" stroke-linecap="round"/>
+      <path d="M324 184c13 3 17 12 9 21-5 6-12 10-19 10" fill="none" stroke="#f5f0e9" stroke-width="21" stroke-linecap="round"/>
     </g>
     <g class="ff-body">
-      <path d="M143 121c8-27 30-39 61-40 38-2 67 13 76 46 7 25 4 57-10 79-14 20-44 27-73 23-33-4-58-17-64-43-6-23-2-45 10-65z" fill="#c78b50" stroke="#754f36" stroke-width="3"/>
-      <path class="ff-backpatch" d="M147 120c13-23 34-32 59-35 19-2 37 4 48 13-8 17-24 26-43 29-24 4-46 5-64-7z" fill="#a96e42" opacity=".96"/>
-      <path class="ff-chest" d="M190 118c18-11 43-8 57 7 12 14 15 40 11 65-4 21-19 31-37 31-23 0-41-16-43-40-2-27 1-51 12-63z" fill="#fff9ed"/>
-      <path d="M151 174c-12 9-20 25-17 38 3 12 17 15 29 10 9-4 13-13 11-23-2-12-9-21-23-25z" fill="#a96e42" stroke="#754f36" stroke-width="3"/>
-      <path d="M250 176c12 8 21 22 19 35-2 13-16 18-29 12-10-5-14-14-12-25 2-11 9-19 22-22z" fill="#a96e42" stroke="#754f36" stroke-width="3"/>
-      <path class="ff-left-leg" d="M166 131c-5 21-6 49-3 70 2 13 12 18 22 14 8-3 11-11 10-21l-1-62z" fill="#fff9ed" stroke="#754f36" stroke-width="3"/>
+      <path d="M144 120c11-29 35-42 66-42 38 0 66 16 76 49 8 28 4 60-10 79-16 22-47 28-78 23-34-5-58-22-63-49-5-21-1-42 9-60z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
+      <path class="ff-backpatch" d="M147 119c13-25 37-36 63-37 20 0 39 6 51 18-11 20-29 29-51 31-26 2-48-1-63-12z" fill="#7c4526"/>
+      <path d="M148 151c-9 12-13 28-8 43 4 12 18 16 30 8 8-6 10-17 6-28-4-12-13-20-28-23z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
+      <path d="M255 151c12 7 20 21 19 36-1 14-15 21-29 15-11-4-15-15-12-27 3-12 10-21 22-24z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
+      <path class="ff-chest" d="M185 119c18-12 43-10 57 6 13 15 16 42 11 66-4 20-19 31-38 31-23 0-41-16-43-41-2-27 2-50 13-62z" fill="#f5f0e9"/>
+      <path class="ff-left-leg" d="M166 130c-5 22-6 52-3 72 2 13 12 18 22 14 8-3 11-12 10-22l-1-64z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
       <g class="ff-paw">
-        <path d="M236 135c10 5 16 15 16 27l-2 29c-1 10-8 16-17 14-8-2-11-9-10-18l2-24c0-11 2-22 11-28z" fill="#fff9ed" stroke="#754f36" stroke-width="3"/>
-        <path d="M236 186l-1 7M244 185l-1 7M251 183l-1 6" stroke="#c28a68" stroke-width="2" stroke-linecap="round"/>
+        <path d="M236 133c11 5 17 16 17 29l-2 30c-1 10-8 17-18 14-8-2-11-10-10-19l2-25c0-12 2-23 11-29z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
+        <path d="M236 190l-1 7M244 189l-1 7M251 187l-1 6" stroke="#b06a35" stroke-width="2" stroke-linecap="round"/>
       </g>
-      <path d="M163 213c-3 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#fff9ed" stroke="#754f36" stroke-width="3"/>
-      <path d="M232 211c-2 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#fff9ed" stroke="#754f36" stroke-width="3"/>
-      <path class="ff-harness" d="M167 145c22 10 50 12 74 2l8 15c-28 12-59 10-88-3z" fill="#e98fa6" stroke="#a9536e" stroke-width="2"/>
-      <rect x="199" y="151" width="14" height="12" rx="3" fill="#f7d47f" stroke="#a9536e" stroke-width="2"/>
-      <path d="M172 158c4 18 5 33 3 47M247 158c-2 17-3 31-2 46" fill="none" stroke="#d87591" stroke-width="3" opacity=".72"/>
-      <path d="M173 214l-2 8M183 214l-1 8M242 214l-2 8M252 214l-1 8" stroke="#c28a68" stroke-width="2" stroke-linecap="round"/>
+      <path d="M163 213c-3 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
+      <path d="M232 211c-2 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
+      <g class="ff-harness">
+        <path d="M169 126L204 164L239 126" fill="none" stroke="#7b8385" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M169 126L204 164L239 126" fill="none" stroke="#cf2e7f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M158 174Q204 189 258 174" fill="none" stroke="#7b8385" stroke-width="14" stroke-linecap="round"/>
+        <path d="M158 174Q204 189 258 174" fill="none" stroke="#cf2e7f" stroke-width="9" stroke-linecap="round"/>
+        <rect x="194" y="154" width="20" height="17" rx="3" fill="#7b8385"/>
+        <rect x="199" y="158" width="10" height="9" rx="2" fill="#a51f5d"/>
+        <rect x="251" y="157" width="18" height="24" rx="3" fill="#7b8385" transform="rotate(-8 260 169)"/>
+      </g>
+      <path d="M173 214l-2 8M183 214l-1 8M242 214l-2 8M252 214l-1 8" stroke="#b06a35" stroke-width="2" stroke-linecap="round"/>
     </g>
     <g class="ff-head">
       <g class="ff-ear-l">
-        <path d="M154 61c-24-17-43-8-44 15-2 29 10 53 30 58 14 4 23-9 22-27z" fill="#a86e42" stroke="#754f36" stroke-width="3"/>
-        <path d="M147 86c-13-13-27-11-28 4-1 17 7 31 18 34 9 2 14-7 14-17z" fill="#704936" opacity=".95"/>
+         <path d="M168 66Q151 55 138 62Q130 67 136 80L146 119Q149 129 156 121L176 85Z" fill="#b06a35" stroke="#7c4526" stroke-width="3" stroke-linejoin="round"/>
+         <path d="M153 72Q145 67 141 72L149 108Q151 114 155 109L166 84Z" fill="#b77860"/>
+         <path d="M149 105L155 109Q151 119 148 113L145 103Z" fill="#7c4526"/>
       </g>
       <g class="ff-ear-r">
-        <path d="M249 57c26-16 45-5 45 18 1 29-12 52-32 57-14 3-22-10-20-28z" fill="#a86e42" stroke="#754f36" stroke-width="3"/>
-        <path d="M256 82c14-12 28-9 28 6 0 17-8 30-19 33-9 2-14-8-13-18z" fill="#704936" opacity=".95"/>
+         <path d="M240 66Q257 55 270 62Q278 67 272 80L262 119Q259 129 252 121L232 85Z" fill="#b06a35" stroke="#7c4526" stroke-width="3" stroke-linejoin="round"/>
+         <path d="M255 72Q263 67 267 72L259 108Q257 114 253 109L242 84Z" fill="#b77860"/>
+         <path d="M259 105L253 109Q257 119 260 113L263 103Z" fill="#7c4526"/>
       </g>
-      <path d="M151 55c14-19 40-27 64-24 29 3 49 19 55 43 6 25-4 48-25 60-22 13-61 11-81-4-21-16-27-48-13-75z" fill="#c78b50" stroke="#754f36" stroke-width="3"/>
-      <path class="ff-backpatch" d="M164 51c15-16 38-21 59-18 15 2 28 8 37 18-11 10-25 15-42 16-24 1-40-4-54-16z" fill="#a96e42" opacity=".94"/>
-      <path class="ff-white-blaze" d="M205 34c9 16 10 34 7 52-2 9 2 17 8 24-10 7-24 7-34 0 7-9 10-16 8-26-4-18-1-35 11-50z" fill="#fff9ed"/>
+      <path d="M151 55c14-19 39-27 63-24 29 3 49 19 55 43 6 25-4 48-25 60-22 13-61 11-81-4-21-16-27-48-13-75z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
+      <path class="ff-backpatch" d="M164 51c15-16 38-21 59-18 15 2 28 8 37 18-11 10-25 15-42 16-24 1-40-4-54-16z" fill="#7c4526"/>
       <g class="ff-eye ff-eye-l">
-        <ellipse class="ff-eye-white" cx="178" cy="78" rx="17" ry="13" fill="#fff9ed"/>
-        <circle class="ff-pupil" cx="180" cy="80" r="7" fill="#302924"/>
-        <circle cx="182" cy="77" r="2" fill="#fff9ed"/>
-        <path class="ff-happy-eye" d="M165 79q13 12 26 0" fill="none" stroke="#513a32" stroke-width="3" stroke-linecap="round"/>
+        <circle class="ff-eye-white" cx="176" cy="81" r="14" fill="#281c1c"/>
+        <circle class="ff-pupil" cx="179" cy="82" r="7" fill="#100d0e"/>
+        <circle cx="171" cy="76" r="4" fill="#f5f0e9"/>
+        <circle cx="182" cy="87" r="2" fill="#f5f0e9"/>
+        <path class="ff-happy-eye" d="M162 79Q176 66 190 78" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
       </g>
       <g class="ff-eye ff-eye-r">
-        <ellipse class="ff-eye-white" cx="233" cy="76" rx="16" ry="13" fill="#fff9ed"/>
-        <circle class="ff-pupil" cx="232" cy="78" r="7" fill="#302924"/>
-        <circle cx="234" cy="75" r="2" fill="#fff9ed"/>
-        <path class="ff-happy-eye" d="M220 77q12 12 25 0" fill="none" stroke="#513a32" stroke-width="3" stroke-linecap="round"/>
+        <circle class="ff-eye-white" cx="234" cy="79" r="14" fill="#281c1c"/>
+        <circle class="ff-pupil" cx="231" cy="80" r="7" fill="#100d0e"/>
+        <circle cx="229" cy="74" r="4" fill="#f5f0e9"/>
+        <circle cx="240" cy="85" r="2" fill="#f5f0e9"/>
+        <path class="ff-happy-eye" d="M220 77Q234 64 248 76" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
       </g>
-      <ellipse cx="176" cy="103" rx="12" ry="6" fill="#e89a8e" opacity=".7"/>
-      <ellipse cx="243" cy="101" rx="12" ry="6" fill="#e89a8e" opacity=".7"/>
-      <path d="M180 98c9-10 27-10 37 0 8 9 7 23-2 30-10 8-27 7-36-1-9-7-9-20 1-29z" fill="#fff9ed"/>
-      <ellipse cx="207" cy="101" rx="12" ry="8" fill="#302924"/>
-      <ellipse cx="210" cy="98" rx="4" ry="2.5" fill="#fff9ed" opacity=".9"/>
-      <path d="M207 108c0 8-6 11-12 12M207 108c0 8 7 11 13 11M195 121c8 7 17 7 25 0" fill="none" stroke="#513a32" stroke-width="3" stroke-linecap="round"/>
+      <path d="M181 102Q204 91 227 103Q234 113 226 124Q204 136 181 124Q174 113 181 102Z" fill="#ddd6cf"/>
+      <ellipse cx="204" cy="105" rx="12" ry="8" fill="#171315"/>
+      <ellipse cx="208" cy="102" rx="4" ry="2.5" fill="#f5f0e9" opacity=".9"/>
+      <path d="M204 112c0 7-5 10-11 11M204 112c0 7 6 10 12 10M193 123c7 6 15 6 22 0" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
     </g>
   </g>
 </svg>
@@ -688,9 +709,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const THREE = window.THREE;
       try {
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(30, 390 / 244, .1, 100);
-      camera.position.set(.18, 1.82, 8.45);
-      camera.lookAt(0, 1.82, 0);
+      const camera = new THREE.PerspectiveCamera(28, 390 / 244, .1, 100);
+      camera.position.set(.18, 1.78, 8.15);
+      camera.lookAt(0, 1.78, 0);
 
       let renderer;
       try {
@@ -715,16 +736,19 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
 
       const palette = {
-        coat: 0xc58b52,
-        coatLight: 0xd8a465,
-        coatDark: 0x9c633f,
-        earInner: 0xd69a88,
-        cream: 0xfff4df,
-        nose: 0x21191a,
-        eye: 0x2d2020,
-        pink: 0xe77ca0,
-        pinkDark: 0xc6577f,
-        buckle: 0xf3c06f,
+        coat: 0xb06a35,
+        coatLight: 0xc1814b,
+        coatDark: 0x7c4526,
+        earInner: 0xb77860,
+        white: 0xf5f0e9,
+        muzzle: 0xddd6cf,
+        nose: 0x171315,
+        eye: 0x281c1c,
+        eyeLine: 0x5a3022,
+        pink: 0xcf2e7f,
+        pinkDark: 0xa51f5d,
+        trim: 0x7b8385,
+        buckle: 0x687174,
         bed: 0xe5b56e,
         bedLight: 0xf4ce85,
         green: 0x173f3b
@@ -741,11 +765,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         coatLight: material(palette.coatLight),
         coatDark: material(palette.coatDark),
         earInner: material(palette.earInner),
-        cream: material(palette.cream),
+        white: material(palette.white),
+        muzzle: material(palette.muzzle),
         nose: material(palette.nose, .55),
         eye: material(palette.eye, .5),
+        eyeLine: material(palette.eyeLine, .65),
         pink: material(palette.pink),
         pinkDark: material(palette.pinkDark),
+        trim: material(palette.trim, .62),
         buckle: material(palette.buckle, .55),
         bed: material(palette.bed),
         bedLight: material(palette.bedLight)
@@ -789,6 +816,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         parent.add(mesh);
+        return mesh;
+      };
+
+      const makePanel = (points, depth, mat) => {
+        const shape = new THREE.Shape();
+        shape.moveTo(points[0][0], points[0][1]);
+        points.slice(1).forEach((point) => shape.lineTo(point[0], point[1]));
+        shape.closePath();
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+          depth,
+          bevelEnabled: true,
+          bevelSegments: 2,
+          bevelSize: .025,
+          bevelThickness: .02,
+          curveSegments: 4
+        });
+        geometry.translate(0, 0, -depth / 2);
+        const mesh = new THREE.Mesh(geometry, mat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         return mesh;
       };
 
@@ -850,202 +897,489 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       dog.position.y = .04;
       scene.add(dog);
 
-      // Body: an oval seated torso, with a white bib and a darker shoulder/back patch.
+      // Body: a white, narrow-shouldered pear shape with brown shoulder and side patches.
       const bodyGroup = new THREE.Group();
-      bodyGroup.position.y = 1.05;
-      const body = makeEllipsoid(bodyGroup, [0, 0, 0], [1.03, 1.20, .82], mats.coat, 36);
-      body.scale.x *= 1.02;
-      const chest = makeEllipsoid(bodyGroup, [0, -.10, .735], [.53, .68, .10], mats.cream, 32);
+      bodyGroup.position.y = 1.08;
+      const body = makeEllipsoid(bodyGroup, [0, .12, 0], [.92, 1.12, .76], mats.white, 36);
+      const lowerBody = makeEllipsoid(bodyGroup, [0, -.48, .02], [1.06, .76, .78], mats.white, 34);
+      const neckWhite = makeEllipsoid(bodyGroup, [0, .57, .56], [.69, .47, .34], mats.white, 30);
+      const chest = makeEllipsoid(bodyGroup, [0, .02, .77], [.50, .78, .13], mats.white, 32);
       chest.rotation.z = -.025;
-      const shoulderPatch = makeEllipsoid(bodyGroup, [.48, .27, .60], [.50, .68, .105], mats.coatDark, 28);
-      shoulderPatch.rotation.z = -.18;
-      const backPatch = makeEllipsoid(bodyGroup, [-.08, .31, -.66], [.88, .76, .10], mats.coatDark, 28);
+      const shoulderPatchRight = makeEllipsoid(bodyGroup, [.56, .34, .63], [.42, .55, .18], mats.coatDark, 28);
+      shoulderPatchRight.rotation.z = -.18;
+      const shoulderPatchLeft = makeEllipsoid(bodyGroup, [-.56, .34, .63], [.42, .55, .18], mats.coat, 28);
+      shoulderPatchLeft.rotation.z = .18;
+      const sidePatch = makeEllipsoid(bodyGroup, [.82, -.12, .36], [.32, .62, .30], mats.coat, 28);
+      sidePatch.rotation.z = -.12;
+      const farSidePatch = makeEllipsoid(bodyGroup, [-.82, -.12, .32], [.30, .60, .28], mats.coatDark, 28);
+      farSidePatch.rotation.z = .12;
+      const backPatch = makeEllipsoid(bodyGroup, [-.08, .34, -.66], [.92, .78, .12], mats.coatDark, 28);
       backPatch.rotation.z = -.08;
       dog.add(bodyGroup);
 
-      // Hind legs sit wide on the cushion and finish with white socks.
-      const hindLegLeft = makeEllipsoid(dog, [-.73, .42, .18], [.53, .48, .66], mats.coat, 28);
+      // Hind legs stay tucked under the pear-shaped body, with white socks at the front.
+      const hindLegLeft = makeEllipsoid(dog, [-.70, .42, .18], [.42, .47, .57], mats.coatDark, 28);
       hindLegLeft.rotation.z = -.10;
-      const hindLegRight = makeEllipsoid(dog, [.73, .42, .18], [.53, .48, .66], mats.coat, 28);
+      const hindLegRight = makeEllipsoid(dog, [.70, .42, .18], [.42, .47, .57], mats.coat, 28);
       hindLegRight.rotation.z = .10;
-      makeEllipsoid(dog, [-.75, .18, .62], [.40, .22, .43], mats.cream, 28);
-      makeEllipsoid(dog, [.75, .18, .62], [.40, .22, .43], mats.cream, 28);
+      makeEllipsoid(dog, [-.70, .15, .64], [.32, .21, .39], mats.white, 28);
+      makeEllipsoid(dog, [.70, .15, .64], [.32, .21, .39], mats.white, 28);
 
-      // Front legs sit forward of the bib so both white socks read clearly.
+      // Front legs are slim and short, with visible toe lines. The viewer-right leg has its own pivot for the wave.
       const leftFront = new THREE.Group();
-      leftFront.position.set(-.53, 1.13, .91);
-      makeEllipsoid(leftFront, [0, -.43, 0], [.18, .48, .18], mats.cream, 28);
-      makeEllipsoid(leftFront, [0, -.78, .08], [.30, .16, .34], mats.cream, 28);
+      leftFront.position.set(-.50, 1.08, .82);
+      makeCylinder(leftFront, [0, -.34, 0], .14, .17, .72, mats.white, 24);
+      makeEllipsoid(leftFront, [0, -.72, .11], [.27, .18, .29], mats.white, 28);
+      addCurveTube(leftFront, [[-.11, -.79, .28], [-.10, -.84, .29]], .014, mats.coatDark, 6);
+      addCurveTube(leftFront, [[.02, -.80, .29], [.01, -.85, .30]], .014, mats.coatDark, 6);
       dog.add(leftFront);
 
       const rightFront = new THREE.Group();
-      rightFront.position.set(.53, 1.13, .91);
-      makeEllipsoid(rightFront, [0, -.43, 0], [.18, .48, .18], mats.cream, 28);
-      const wavingPaw = makeEllipsoid(rightFront, [0, -.78, .08], [.30, .16, .34], mats.cream, 28);
+      rightFront.position.set(.50, 1.10, .84);
+      makeCylinder(rightFront, [0, -.34, 0], .14, .17, .72, mats.white, 24);
+      const wavingPaw = makeEllipsoid(rightFront, [0, -.72, .11], [.27, .18, .29], mats.white, 28);
       wavingPaw.rotation.z = -.08;
+      addCurveTube(rightFront, [[-.10, -.79, .28], [-.09, -.84, .29]], .014, mats.coatDark, 6);
+      addCurveTube(rightFront, [[.03, -.80, .29], [.02, -.85, .30]], .014, mats.coatDark, 6);
       dog.add(rightFront);
 
-      // The tail curls out on the viewer-right and leaves its white tip visible by the bed rim.
+      // Tail comes out on the viewer-right side and drops its white tip onto the bed edge.
       const tail = new THREE.Group();
-      tail.position.set(.76, 1.08, -.30);
+      tail.position.set(.86, .93, .08);
       addCurveTube(tail, [
-        [0, 0, 0], [.20, -.08, .26], [.43, -.28, .52], [.68, -.56, .70], [.86, -.70, .78]
-      ], .12, mats.coatDark, 24);
+        [0, 0, .02], [.25, .03, .04], [.52, -.18, .06], [.73, -.43, .08], [.88, -.62, .10]
+      ], .21, mats.coatDark, 24);
       addCurveTube(tail, [
-        [.86, -.70, .78], [1.02, -.78, .80], [1.16, -.78, .78]
-      ], .125, mats.cream, 14);
+        [.88, -.62, .10], [1.04, -.68, .12], [1.18, -.61, .14]
+      ], .24, mats.white, 14);
+      makeEllipsoid(tail, [1.18, -.61, .14], [.27, .25, .24], mats.white, 18);
       dog.add(tail);
 
-      // A broad pink chest band wraps the torso; the clasp lies directly on its front.
+      // Pink harness: a wide Y on the chest, a body-hugging pink belly band, and gray only as trim/hardware.
       const harness = new THREE.Group();
-      const chestBand = new THREE.Mesh(new THREE.TorusGeometry(.72, .20, 16, 56), mats.pink);
-      chestBand.rotation.x = Math.PI / 2;
-      chestBand.position.set(0, 1.11, .06);
-      chestBand.scale.set(1.12, 1, 1.02);
-      chestBand.castShadow = true;
-      chestBand.receiveShadow = true;
-      harness.add(chestBand);
-      const buckle = new THREE.Mesh(new THREE.BoxGeometry(.23, .17, .07), mats.buckle);
-      buckle.position.set(0, 1.11, 1.015);
-      buckle.castShadow = true;
-      harness.add(buckle);
+       const bellyTrim = new THREE.Mesh(new THREE.TorusGeometry(.79, .085, 12, 48), mats.trim);
+       bellyTrim.rotation.x = Math.PI / 2;
+       bellyTrim.position.set(0, .70, -.08);
+      bellyTrim.scale.set(1.18, 1, .88);
+      bellyTrim.castShadow = true;
+      harness.add(bellyTrim);
+       const bellyBand = new THREE.Mesh(new THREE.TorusGeometry(.79, .075, 12, 48), mats.pink);
+       bellyBand.rotation.x = Math.PI / 2;
+       bellyBand.position.set(0, .70, -.015);
+      bellyBand.scale.set(1.18, 1, .88);
+      bellyBand.castShadow = true;
+      harness.add(bellyBand);
+      const addShoulderStrap = (x, rotationZ) => {
+        addBox(harness, [x, 1.43, .91], [.22, .76, .095], mats.trim, rotationZ);
+        addBox(harness, [x, 1.43, .98], [.145, .68, .11], mats.pink, rotationZ);
+      };
+      addShoulderStrap(-.25, .58);
+      addShoulderStrap(.25, -.58);
+      addBox(harness, [0, 1.25, 1.04], [.30, .20, .08], mats.trim);
+      addBox(harness, [0, 1.25, 1.095], [.18, .10, .045], mats.pinkDark);
+      addBox(harness, [.56, .94, .91], [.18, .24, .07], mats.trim, -.08);
       dog.add(harness);
 
-      // Head is deliberately oversized. The face sits forward on the z axis for a friendly 3/4 view.
+      // Head width is 1.86 against a 2.16 body width (about .86), closer to a real seated dog.
       const headGroup = new THREE.Group();
-      headGroup.position.set(0, 2.40, .015);
-      const head = makeEllipsoid(headGroup, [0, 0, 0], [1.24, 1.13, 1.04], mats.coatLight, 40);
+      headGroup.position.set(0, 2.52, .02);
+      const head = makeEllipsoid(headGroup, [0, 0, 0], [.93, 1.00, .88], mats.coat, 40);
       head.rotation.z = -.015;
-
-      const foreheadStripe = makeEllipsoid(headGroup, [-.035, .40, .985], [.205, .59, .065], mats.cream, 28);
-      foreheadStripe.rotation.z = -.025;
-      const muzzle = makeEllipsoid(headGroup, [0, -.28, .90], [.70, .42, .33], mats.cream, 32);
-      muzzle.scale.z = .33;
-      const nose = makeEllipsoid(headGroup, [0, -.18, 1.245], [.225, .16, .16], mats.nose, 24);
+      const crownPatch = makeEllipsoid(headGroup, [0, .42, -.48], [.70, .38, .18], mats.coatDark, 28);
+      crownPatch.rotation.z = -.025;
+      const muzzle = makeEllipsoid(headGroup, [0, -.25, .79], [.48, .30, .22], mats.muzzle, 32);
+      const nose = makeEllipsoid(headGroup, [0, -.16, 1.06], [.17, .13, .13], mats.nose, 24);
       nose.rotation.x = -.08;
-      const noseHighlight = makeEllipsoid(headGroup, [-.055, -.23, 1.385], [.045, .035, .025], mats.cream, 12);
+      const noseHighlight = makeEllipsoid(headGroup, [-.045, -.20, 1.17], [.035, .028, .022], mats.white, 12);
       noseHighlight.castShadow = false;
 
-      // A tiny curved mouth gives the muzzle a soft, smiling finish.
-      addCurveTube(headGroup, [[0, -.34, 1.265], [0, -.45, 1.30]], .018, mats.nose, 8);
-      addCurveTube(headGroup, [[0, -.45, 1.30], [-.13, -.53, 1.30], [-.23, -.49, 1.285]], .018, mats.nose, 8);
-      addCurveTube(headGroup, [[0, -.45, 1.30], [.13, -.53, 1.30], [.23, -.49, 1.285]], .018, mats.nose, 8);
+      // A small mouth keeps the narrow gray-white muzzle delicate.
+      addCurveTube(headGroup, [[0, -.29, 1.14], [0, -.39, 1.17]], .014, mats.nose, 8);
+       addCurveTube(headGroup, [[0, -.39, 1.17], [-.10, -.45, 1.17], [-.17, -.42, 1.16]], .014, mats.nose, 8);
+       addCurveTube(headGroup, [[0, -.39, 1.17], [.10, -.45, 1.17], [.17, -.42, 1.16]], .014, mats.nose, 8);
 
-      const eyeGroups = {};
+       const tongue = makeEllipsoid(headGroup, [0, -.47, 1.13], [.095, .045, .035], mats.pink, 18);
+       tongue.visible = false;
+       tongue.castShadow = false;
+
+       const sneezeBits = [
+         makeEllipsoid(headGroup, [.14, -.18, 1.18], [.035, .035, .035], mats.white, 12),
+         makeEllipsoid(headGroup, [.24, -.12, 1.13], [.025, .025, .025], mats.white, 12),
+         makeEllipsoid(headGroup, [.31, -.03, 1.06], [.018, .018, .018], mats.white, 12)
+       ];
+       sneezeBits.forEach((bit) => { bit.visible = false; bit.castShadow = false; });
+
+       const eggMaterial = (color) => {
+         const mat = material(color, .68);
+         mat.transparent = true;
+         mat.opacity = 0;
+         mat.depthWrite = false;
+         return mat;
+       };
+       const eggGroup = new THREE.Group();
+       eggGroup.position.set(.30, -.18, 1.14);
+       eggGroup.visible = false;
+       const eggItems = {};
+       const flower = new THREE.Group();
+       const flowerStem = makeCylinder(flower, [0, -.11, 0], .018, .018, .24, eggMaterial(0x4c9a57), 10);
+       flowerStem.rotation.z = -.18;
+       const flowerCenter = makeEllipsoid(flower, [.02, .04, 0], [.055, .055, .055], eggMaterial(0xf4bb43), 14);
+       const flowerPetalOffsets = [[-.08, .05], [.08, .05], [-.04, .13], [.04, .13]];
+       flowerPetalOffsets.forEach(([x, y]) => makeEllipsoid(flower, [x, y, .005], [.052, .065, .045], eggMaterial(0xf08aa2), 14));
+       eggGroup.add(flower);
+       eggItems.flower = flower;
+       const bone = new THREE.Group();
+       const boneCore = makeCylinder(bone, [0, 0, 0], .045, .045, .22, eggMaterial(0xf5ead6), 12);
+       boneCore.rotation.z = Math.PI / 2;
+       [[-.13, 0], [.13, 0]].forEach(([x, y]) => {
+         makeEllipsoid(bone, [x, y + .04, 0], [.075, .065, .065], eggMaterial(0xf5ead6), 14);
+         makeEllipsoid(bone, [x, y - .04, 0], [.075, .065, .065], eggMaterial(0xf5ead6), 14);
+       });
+       eggGroup.add(bone);
+       eggItems.bone = bone;
+       const goldPaw = new THREE.Group();
+       const gold = eggMaterial(0xf4c542);
+       makeEllipsoid(goldPaw, [0, -.01, 0], [.13, .16, .065], gold, 18);
+       [-.10, 0, .10].forEach((x, index) => makeEllipsoid(goldPaw, [x, .15 + (index === 1 ? .02 : 0), 0], [.055, .07, .045], gold, 14));
+       eggGroup.add(goldPaw);
+       eggItems.gold = goldPaw;
+       headGroup.add(eggGroup);
+
+       const eyeGroups = {};
       const createEye = (name, x) => {
         const group = new THREE.Group();
-        group.position.set(x, -.055, .91);
-        const eye = makeEllipsoid(group, [0, 0, 0], [.169, .203, .12], mats.eye, 24);
-        const glint = makeEllipsoid(group, [-.055, .065, .105], [.052, .052, .034], mats.cream, 14);
+        group.position.set(x, .16, .77);
+        const eye = makeEllipsoid(group, [0, 0, 0], [.20, .17, .135], mats.eye, 28);
+        const glint = makeEllipsoid(group, [-.065, .075, .12], [.055, .055, .034], mats.white, 14);
+        const glintSmall = makeEllipsoid(group, [.045, -.045, .12], [.026, .026, .020], mats.white, 12);
+        const upperLid = addCurveTube(group, [[-.17, .145, .14], [0, .17, .15], [.17, .145, .14]], .013, mats.eyeLine, 8);
         glint.castShadow = false;
+        glintSmall.castShadow = false;
+        upperLid.castShadow = false;
         group.userData.eye = eye;
         group.userData.glint = glint;
         headGroup.add(group);
         eyeGroups[name] = group;
       };
-      createEye('left', -.43);
-      createEye('right', .43);
+      createEye('left', -.35);
+      createEye('right', .35);
 
-      const ears = {};
-      const createEar = (name, x, rotationZ) => {
-        const group = new THREE.Group();
-        group.position.set(x, .12, .06);
-        group.rotation.z = rotationZ;
-        const outer = makeEllipsoid(group, [0, -.39, .015], [.43, .83, .19], mats.coatDark, 28);
-        outer.rotation.z = rotationZ * -.22;
-        const inner = makeEllipsoid(group, [0, -.40, .205], [.22, .47, .04], mats.earInner, 24);
-        const tip = makeEllipsoid(group, [0, -.91, .025], [.31, .25, .17], mats.coatDark, 24);
-        tip.rotation.z = rotationZ * -.12;
+       const ears = {};
+       const createEar = (name, x, rotationZ) => {
+         const group = new THREE.Group();
+         group.position.set(x, .34, .50);
+         group.rotation.z = rotationZ;
+         group.rotation.y = x < 0 ? .16 : -.16;
+         const side = x < 0 ? 1 : -1;
+         const outer = makePanel([[-.27, .31], [.25, .27], [.16, -.38], [.01, -.57], [-.16, -.43]], .19, mats.coat);
+         const inner = makePanel([[-.15, .19], [.14, .16], [.09, -.25], [.01, -.40], [-.09, -.29]], .045, mats.earInner);
+         const tip = makePanel([[-.09, -.28], [.09, -.29], [.16, -.38], [.01, -.57], [-.16, -.43]], .065, mats.coatDark);
+        outer.scale.x = side;
+        inner.scale.x = side;
+        tip.scale.x = side;
+        inner.position.z = .16;
+        tip.position.z = .19;
         group.userData.outer = outer;
         group.userData.inner = inner;
         group.userData.tip = tip;
+        group.add(outer, inner, tip);
         headGroup.add(group);
         ears[name] = group;
       };
-      createEar('left', -.99, -.17);
-      createEar('right', .99, .17);
+       createEar('left', -.78, -.48);
+       createEar('right', .78, .48);
       dog.add(headGroup);
 
-      const idleMotionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const pointer = { x: 0, y: 0, down: false, dragging: false, startX: 0, startY: 0, type: 'mouse' };
-      const headTarget = { x: 0, y: 0 };
-      const headCurrent = { x: 0, y: 0 };
-      let jump = { active: false, time: 0 };
-      let lastTime = performance.now();
-      let statusTimer = 0;
+       const idleMotionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       const pointer = { x: 0, y: 0, down: false, dragging: false, startX: 0, startY: 0, type: 'mouse' };
+       const headTarget = { x: 0, y: 0 };
+       const headCurrent = { x: 0, y: 0 };
+       const baseHeadPosition = { x: 0, y: 2.52, z: .02 };
+       const reactionCatalog = [
+         { type: 'jumpWave', weight: 22, duration: 1.08 },
+         { type: 'spin', weight: 12, duration: 1.20 },
+         { type: 'bow', weight: 10, duration: 1.25 },
+         { type: 'playBow', weight: 10, duration: 1.35 },
+         { type: 'headTilt', weight: 12, duration: 1.45 },
+         { type: 'shake', weight: 9, duration: .92 },
+         { type: 'sneeze', weight: 8, duration: 1.05 },
+         { type: 'chaseTail', weight: 7, duration: 1.55 },
+         { type: 'stretch', weight: 10, duration: 1.45 },
+         { type: 'highFive', weight: 10, duration: 1.18 }
+       ];
+       let reaction = { type: '', time: 0, duration: 0 };
+       let lastReaction = '';
+       let lastEgg = '';
+       let eggSerial = 0;
+       let eggState = { active: false, time: 0, duration: 3 };
+       let excited = false;
+       let statusTimer = 0;
+       let lastTime = performance.now();
+       let idleAction = null;
+       let idleNextAt = 3 + Math.random() * 4;
+       let strokeStyle = null;
 
-      const lerp = (from, to, amount) => from + (to - from) * amount;
-      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+       const reactionPose = {
+         dogY: 0, dogSpin: 0, dogScaleX: 1, dogScaleY: 1, dogScaleZ: 1,
+         headX: 0, headY: 0, headYaw: 0, headZ: 0, bodyY: 0, bodyScaleX: 1, bodyScaleY: 1,
+         leftFrontX: 0, leftFrontZ: 0, rightFrontX: 0, rightFrontZ: 0,
+         earLeft: 0, earRight: 0, tailAmplitude: 0, tailSpeed: 0, muzzleY: 1,
+         tongue: false, sneeze: 0
+       };
+       const idlePose = { ...reactionPose };
 
-      const setPointerTarget = (event) => {
-        const rect = sceneElement.getBoundingClientRect();
-        const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-        const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-        headTarget.x = clamp(x, -1, 1);
-        headTarget.y = clamp(y, -1, 1);
-        if (pointer.down && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 7) {
-          pointer.dragging = true;
-        }
-      };
+       const lerp = (from, to, amount) => from + (to - from) * amount;
+       const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+       const smooth = (value) => value * value * (3 - 2 * value);
+       const clearPose = (pose) => {
+         pose.dogY = 0; pose.dogSpin = 0; pose.dogScaleX = 1; pose.dogScaleY = 1; pose.dogScaleZ = 1;
+         pose.headX = 0; pose.headY = 0; pose.headYaw = 0; pose.headZ = 0; pose.bodyY = 0;
+         pose.bodyScaleX = 1; pose.bodyScaleY = 1; pose.leftFrontX = 0; pose.leftFrontZ = 0;
+         pose.rightFrontX = 0; pose.rightFrontZ = 0; pose.earLeft = 0; pose.earRight = 0;
+         pose.tailAmplitude = 0; pose.tailSpeed = 0; pose.muzzleY = 1; pose.tongue = false; pose.sneeze = 0;
+       };
 
-      const showStatus = (text, duration = 1800) => {
-        if (!statusElement) return;
-        statusElement.textContent = text;
-        window.clearTimeout(statusTimer);
-        statusTimer = window.setTimeout(() => {
-          statusElement.textContent = '粉粉正在窝垫上等你';
-        }, duration);
-      };
+       const setPointerTarget = (event) => {
+         const rect = sceneElement.getBoundingClientRect();
+         const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+         const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+         headTarget.x = clamp(x, -1, 1);
+         headTarget.y = clamp(y, -1, 1);
+         if (pointer.down && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 7) {
+           pointer.dragging = true;
+           if (!strokeStyle) beginStroke();
+         }
+       };
 
-      const triggerJump = () => {
-        if (!idleMotionAllowed || jump.active) return;
-        jump = { active: true, time: 0 };
-        showStatus('粉粉：汪！收到你的问候啦', 1500);
-      };
+       const showStatus = (text, duration = 1800) => {
+         if (!statusElement) return;
+         statusElement.textContent = text;
+         window.clearTimeout(statusTimer);
+         statusTimer = window.setTimeout(() => {
+           statusElement.textContent = '粉粉正在窝垫上等你';
+         }, duration);
+       };
 
-      window.__fenfen3d = {
-        look: (event) => {
-          if (!event) { headTarget.x = 0; headTarget.y = 0; return; }
-          setPointerTarget(event);
-        },
-        stroke: (active) => { pointer.down = !!active; pointer.dragging = !!active; },
-        pat: triggerJump
-      };
+       const beginStroke = () => {
+         strokeStyle = {
+           squint: Math.random() < .75,
+           rub: Math.random() < .58,
+           tail: Math.random() < .68,
+           ears: Math.random() < .55
+         };
+         return strokeStyle;
+       };
+       const endStroke = () => { strokeStyle = null; };
 
-      const updateJump = (delta) => {
-        if (!jump.active) {
-          dog.position.y = lerp(dog.position.y, .04, .18);
-          dog.scale.set(1, 1, 1);
-          rightFront.rotation.z = lerp(rightFront.rotation.z, 0, .2);
-          return;
-        }
-        jump.time += delta;
-        const duration = 1.08;
-        const progress = clamp(jump.time / duration, 0, 1);
-        const bounce = Math.sin(progress * Math.PI);
-        dog.position.y = .04 + bounce * .36;
-        let squash = 1;
-        if (progress < .16) squash = lerp(1, .86, progress / .16);
-        else if (progress < .78) squash = 1.055;
-        else squash = lerp(1.055, 1, (progress - .78) / .22);
-        dog.scale.set(1 + (1 - squash) * .34, squash, 1 + (1 - squash) * .22);
+       const chooseReaction = () => {
+         const options = reactionCatalog.filter((entry) => entry.type !== lastReaction);
+         const total = options.reduce((sum, entry) => sum + entry.weight, 0);
+         let cursor = Math.random() * total;
+         for (const entry of options) {
+           cursor -= entry.weight;
+           if (cursor <= 0) return entry;
+         }
+         return options[options.length - 1];
+       };
 
-        if (progress < .25) {
-          rightFront.rotation.z = lerp(0, .62, progress / .25);
-        } else if (progress < .78) {
-          rightFront.rotation.z = .62 + Math.sin(((progress - .25) / .53) * Math.PI * 4) * .19;
-        } else {
-          rightFront.rotation.z = lerp(.62, 0, (progress - .78) / .22);
-        }
-        if (progress >= 1) {
-          jump.active = false;
-          dog.position.y = .04;
-          dog.scale.set(1, 1, 1);
-          rightFront.rotation.z = 0;
-        }
-      };
+       const triggerReaction = (type) => {
+         const entry = reactionCatalog.find((item) => item.type === type) || chooseReaction();
+         reaction = { type: entry.type, time: 0, duration: entry.duration };
+         lastReaction = entry.type;
+         idleAction = null;
+         idleNextAt = performance.now() / 1000 + 3;
+         clearPose(idlePose);
+         showStatus('粉粉：' + ({
+           jumpWave: '汪！接到你的招呼啦', spin: '转一圈给你看', bow: '给你拜个年', playBow: '来玩呀来玩呀', headTilt: '歪头确认你的可爱',
+           shake: '耳朵甩甩，精神满满', sneeze: '阿嚏！被你摸到鼻子啦', chaseTail: '尾巴等等我呀',
+           stretch: '伸个懒腰再陪你', highFive: '来，击个掌！'
+         }[entry.type] || '收到啦'), 1500);
+         return entry.type;
+       };
 
-      const resize = () => {
+       const triggerPat = () => {
+         const type = chooseReaction().type;
+         triggerReaction(type);
+         if (Math.random() < .05) showEgg(['flower', 'bone', 'gold'][Math.floor(Math.random() * 3)]);
+         return type;
+       };
+
+       const setEggOpacity = (value) => {
+         eggGroup.traverse((object) => {
+           if (object.material && object.material.transparent) object.material.opacity = value;
+         });
+       };
+       const showEgg = (kind) => {
+         if (!eggItems[kind]) return;
+         Object.values(eggItems).forEach((item) => { item.visible = false; });
+         eggItems[kind].visible = true;
+         eggGroup.visible = true;
+         setEggOpacity(1);
+         eggState = { active: true, time: 0, duration: 3 };
+         lastEgg = kind;
+         eggSerial += 1;
+       };
+       const updateEgg = (delta) => {
+         if (!eggState.active) return;
+         eggState.time += delta;
+         const fade = eggState.time < 2.15 ? 1 : clamp(1 - (eggState.time - 2.15) / .85, 0, 1);
+         setEggOpacity(fade);
+         eggGroup.rotation.z = Math.sin(eggState.time * 3.2) * .05;
+         eggGroup.position.y = -.18 + Math.sin(eggState.time * 2.4) * .035;
+         if (eggState.time >= eggState.duration) {
+           eggState.active = false;
+           eggGroup.visible = false;
+           setEggOpacity(0);
+         }
+       };
+
+       const startIdleAction = () => {
+         const types = ['earTwitch', 'lookAway', 'yawn', 'lick', 'singleEar'];
+         const type = types[Math.floor(Math.random() * types.length)];
+         idleAction = { type, time: 0, duration: type === 'lookAway' ? 1.8 : type === 'yawn' ? 1.3 : .85, side: Math.random() < .5 ? -1 : 1 };
+       };
+       const updateIdleAction = (delta, elapsed, blocked) => {
+         clearPose(idlePose);
+         if (!idleMotionAllowed || blocked) { idleAction = null; return; }
+         if (!idleAction) {
+           if (elapsed >= idleNextAt) startIdleAction();
+           else return;
+         }
+         idleAction.time += delta;
+         const p = clamp(idleAction.time / idleAction.duration, 0, 1);
+         const wave = Math.sin(p * Math.PI);
+         if (idleAction.type === 'earTwitch') {
+           idlePose.earLeft = Math.sin(p * Math.PI * 4) * .18;
+           idlePose.earRight = Math.sin(p * Math.PI * 4 + .8) * .12;
+         } else if (idleAction.type === 'lookAway') {
+           const hold = p < .25 ? smooth(p / .25) : p < .7 ? 1 : smooth((1 - p) / .3);
+           idlePose.headYaw = idleAction.side * .22 * hold;
+         } else if (idleAction.type === 'yawn') {
+           idlePose.headX = -.10 * wave;
+           idlePose.muzzleY = 1 + .18 * wave;
+         } else if (idleAction.type === 'lick') {
+           idlePose.tongue = p > .2 && p < .82;
+           tongue.position.x = Math.sin(p * Math.PI * 2) * .09;
+           tongue.position.y = -.47 + wave * .05;
+         } else if (idleAction.type === 'singleEar') {
+           if (idleAction.side < 0) idlePose.earLeft = wave * .34;
+           else idlePose.earRight = wave * -.34;
+         }
+         if (p >= 1) {
+           idleAction = null;
+           idleNextAt = elapsed + 3 + Math.random() * 4;
+         }
+       };
+
+       const updateReaction = (delta) => {
+         clearPose(reactionPose);
+         if (!reaction.type) return;
+         reaction.time += delta;
+         const p = clamp(reaction.time / reaction.duration, 0, 1);
+         const wave = Math.sin(p * Math.PI);
+         const finish = p > .72 ? clamp((1 - p) / .28, 0, 1) : 1;
+         if (reaction.type === 'jumpWave') {
+           reactionPose.dogY = wave * .36;
+           reactionPose.dogScaleY = p < .16 ? lerp(1, .86, p / .16) : p < .78 ? 1.055 : lerp(1.055, 1, (p - .78) / .22);
+           reactionPose.dogScaleX = 1 + (1 - reactionPose.dogScaleY) * .34;
+           reactionPose.dogScaleZ = 1 + (1 - reactionPose.dogScaleY) * .22;
+           reactionPose.rightFrontZ = p < .25 ? lerp(0, .62, p / .25) : p < .78 ? .62 + Math.sin((p - .25) / .53 * Math.PI * 4) * .19 : lerp(.62, 0, (p - .78) / .22);
+         } else if (reaction.type === 'spin') {
+           reactionPose.dogY = wave * .22;
+           reactionPose.dogSpin = p * Math.PI * 2;
+           reactionPose.rightFrontZ = Math.sin(p * Math.PI * 4) * .16;
+         } else if (reaction.type === 'bow') {
+           reactionPose.bodyY = -.14 * wave;
+           reactionPose.headY = -.22 * wave;
+           reactionPose.bodyScaleX = 1 + .07 * wave;
+           reactionPose.bodyScaleY = 1 - .07 * wave;
+           reactionPose.leftFrontZ = -.28 * wave;
+           reactionPose.rightFrontZ = .28 * wave;
+           reactionPose.tailAmplitude = .22 * finish;
+           reactionPose.tailSpeed = 8;
+         } else if (reaction.type === 'playBow') {
+           const dip = p < .3 ? smooth(p / .3) : p < .72 ? 1 : smooth((1 - p) / .28);
+           reactionPose.bodyY = -.16 * dip;
+           reactionPose.headY = -.30 * dip;
+           reactionPose.headX = .14 * dip;
+           reactionPose.leftFrontX = -.52 * dip;
+           reactionPose.rightFrontX = -.52 * dip;
+           reactionPose.dogScaleY = 1 - .05 * dip;
+           reactionPose.tailAmplitude = .26 * dip;
+           reactionPose.tailSpeed = 9;
+         } else if (reaction.type === 'headTilt') {
+           const tilt = p < .22 ? smooth(p / .22) : p < .72 ? 1 : smooth((1 - p) / .28);
+           reactionPose.headZ = -.42 * tilt;
+           reactionPose.headY = .03 * tilt;
+         } else if (reaction.type === 'shake') {
+           reactionPose.headZ = Math.sin(p * Math.PI * 6) * .24 * finish;
+           reactionPose.headYaw = Math.sin(p * Math.PI * 8) * .11 * finish;
+           reactionPose.earLeft = Math.sin(p * Math.PI * 7) * .22 * finish;
+           reactionPose.earRight = -Math.sin(p * Math.PI * 7) * .22 * finish;
+         } else if (reaction.type === 'sneeze') {
+           if (p < .34) reactionPose.headX = -.15 * (p / .34);
+           else reactionPose.headX = .30 * clamp((p - .34) / .22, 0, 1) * finish;
+           reactionPose.headY = p > .34 ? -.035 * finish : 0;
+           reactionPose.sneeze = p > .38 && p < .88 ? clamp((p - .38) / .18, 0, 1) : 0;
+         } else if (reaction.type === 'chaseTail') {
+           reactionPose.dogY = wave * .12;
+           reactionPose.dogSpin = p * Math.PI * 4;
+           reactionPose.headZ = .22 * finish;
+           reactionPose.headYaw = .24 * finish;
+         } else if (reaction.type === 'stretch') {
+           reactionPose.bodyScaleX = 1 + .10 * wave;
+           reactionPose.bodyScaleY = 1 - .08 * wave;
+           reactionPose.bodyY = -.04 * wave;
+           reactionPose.headY = .06 * wave;
+           reactionPose.leftFrontX = -.38 * wave;
+           reactionPose.rightFrontX = -.38 * wave;
+           reactionPose.muzzleY = 1 + .14 * wave;
+         } else if (reaction.type === 'highFive') {
+           const lift = p < .25 ? smooth(p / .25) : p < .7 ? 1 : smooth((1 - p) / .3);
+           reactionPose.rightFrontZ = -.98 * lift;
+           reactionPose.rightFrontX = .10 * lift;
+           reactionPose.dogY = .08 * lift;
+         }
+         if (p >= 1) {
+           reaction = { type: '', time: 0, duration: 0 };
+           clearPose(reactionPose);
+         }
+       };
+
+       canvas.addEventListener('pointermove', setPointerTarget, { passive: true });
+       canvas.addEventListener('pointerenter', setPointerTarget, { passive: true });
+       canvas.addEventListener('pointerleave', () => {
+         if (!pointer.down) {
+           headTarget.x = 0;
+           headTarget.y = 0;
+         }
+       }, { passive: true });
+       canvas.addEventListener('pointerdown', (event) => {
+         pointer.down = true;
+         pointer.dragging = false;
+         strokeStyle = null;
+         pointer.startX = event.clientX;
+         pointer.startY = event.clientY;
+         pointer.type = event.pointerType;
+         setPointerTarget(event);
+         if (canvas.setPointerCapture) canvas.setPointerCapture(event.pointerId);
+       }, { passive: true });
+       canvas.addEventListener('pointerup', (event) => {
+         setPointerTarget(event);
+         if (!pointer.dragging && pointer.type !== 'touch') triggerPat();
+         pointer.down = false;
+         pointer.dragging = false;
+         endStroke();
+       }, { passive: true });
+       canvas.addEventListener('pointercancel', () => {
+         pointer.down = false;
+         pointer.dragging = false;
+         endStroke();
+       }, { passive: true });
+
+       const updateJump = (delta) => updateReaction(delta);
+
+       const resize = () => {
         const width = Math.max(1, sceneElement.clientWidth);
         const height = Math.max(1, sceneElement.clientHeight || width * 244 / 390);
         camera.aspect = width / height;
@@ -1060,49 +1394,100 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const animate = (now) => {
         if (!pageVisible) return;
         animationFrame = requestAnimationFrame(animate);
-        const delta = Math.min(.05, (now - lastTime) / 1000);
-        lastTime = now;
-        const elapsed = now / 1000;
-        const petting = pointer.down && pointer.dragging;
+         const delta = Math.min(.05, (now - lastTime) / 1000);
+         lastTime = now;
+         const elapsed = now / 1000;
+         const petting = pointer.down && pointer.dragging;
 
-        headCurrent.x = lerp(headCurrent.x, headTarget.x, .075);
-        headCurrent.y = lerp(headCurrent.y, headTarget.y, .075);
-        headGroup.rotation.y = lerp(headGroup.rotation.y, headCurrent.x * .105, .12);
-        headGroup.rotation.x = lerp(headGroup.rotation.x, -headCurrent.y * .055, .12);
-        headGroup.rotation.z = lerp(headGroup.rotation.z, -headCurrent.x * .035, .12);
+         updateJump(delta);
+         updateIdleAction(delta, elapsed, petting || !!reaction.type);
+         updateEgg(delta);
 
-        const eyeLook = headCurrent.x * .12;
-        eyeGroups.left.rotation.y = lerp(eyeGroups.left.rotation.y, eyeLook, .15);
-        eyeGroups.right.rotation.y = lerp(eyeGroups.right.rotation.y, eyeLook, .15);
+         headCurrent.x = lerp(headCurrent.x, headTarget.x, .075);
+         headCurrent.y = lerp(headCurrent.y, headTarget.y, .075);
+         const headYaw = headCurrent.x * .105 + reactionPose.headYaw + idlePose.headYaw;
+         const headPitch = -headCurrent.y * .055 + reactionPose.headX + idlePose.headX;
+         const headTilt = -headCurrent.x * .035 + reactionPose.headZ + idlePose.headZ;
+         headGroup.position.set(baseHeadPosition.x, baseHeadPosition.y + reactionPose.headY + idlePose.headY, baseHeadPosition.z);
+         headGroup.rotation.y = lerp(headGroup.rotation.y, headYaw, .12);
+         headGroup.rotation.x = lerp(headGroup.rotation.x, headPitch, .12);
+         headGroup.rotation.z = lerp(headGroup.rotation.z, headTilt, .12);
 
-        const idleBreath = idleMotionAllowed ? Math.sin(elapsed * 2.15) : 0;
-        bodyGroup.scale.y = lerp(bodyGroup.scale.y, 1 + idleBreath * .018, .08);
-        bodyGroup.scale.x = lerp(bodyGroup.scale.x, 1 - idleBreath * .008, .08);
+         const eyeLook = headCurrent.x * .12;
+         eyeGroups.left.rotation.y = lerp(eyeGroups.left.rotation.y, eyeLook, .15);
+         eyeGroups.right.rotation.y = lerp(eyeGroups.right.rotation.y, eyeLook, .15);
 
-        const tailAmplitude = petting ? .17 : .085;
-        const tailSpeed = petting ? 4.6 : 2.25;
-        const tailWag = idleMotionAllowed ? Math.sin(elapsed * tailSpeed) * tailAmplitude : (petting ? Math.sin(elapsed * 4.6) * .17 : 0);
-        tail.rotation.y = lerp(tail.rotation.y, tailWag * .35, .12);
-        tail.rotation.z = lerp(tail.rotation.z, tailWag, .12);
+         const idleBreath = idleMotionAllowed ? Math.sin(elapsed * 2.15) : 0;
+         bodyGroup.position.y = 1.08 + reactionPose.bodyY + idlePose.bodyY;
+         bodyGroup.scale.y = lerp(bodyGroup.scale.y, (1 + idleBreath * .018) * reactionPose.bodyScaleY * idlePose.bodyScaleY, .12);
+         bodyGroup.scale.x = lerp(bodyGroup.scale.x, (1 - idleBreath * .008) * reactionPose.bodyScaleX * idlePose.bodyScaleX, .12);
 
-        const blinkPhase = elapsed % 4.6;
-        const blinkAmount = idleMotionAllowed && blinkPhase > 3.95
-          ? .10 + Math.abs(Math.sin((blinkPhase - 3.95) / .22 * Math.PI)) * .90
-          : 1;
-        const eyePetScale = petting ? .54 : 1;
-        eyeGroups.left.scale.y = lerp(eyeGroups.left.scale.y, blinkAmount * eyePetScale, .25);
-        eyeGroups.right.scale.y = lerp(eyeGroups.right.scale.y, blinkAmount * eyePetScale, .25);
+         dog.position.y = lerp(dog.position.y, .04 + reactionPose.dogY + idlePose.dogY, .2);
+         dog.scale.set(reactionPose.dogScaleX * idlePose.dogScaleX, reactionPose.dogScaleY * idlePose.dogScaleY, reactionPose.dogScaleZ * idlePose.dogScaleZ);
+         dog.rotation.y = reactionPose.dogSpin;
 
-        const earJitter = idleMotionAllowed ? Math.sin(elapsed * 3.1) * .018 : 0;
-        const earPress = petting ? .18 : 0;
-        ears.left.rotation.z = lerp(ears.left.rotation.z, -.17 - earPress - earJitter, .13);
-        ears.right.rotation.z = lerp(ears.right.rotation.z, .17 + earPress + earJitter, .13);
-        ears.left.scale.y = lerp(ears.left.scale.y, petting ? .87 : 1, .12);
-        ears.right.scale.y = lerp(ears.right.scale.y, petting ? .87 : 1, .12);
+         const style = strokeStyle || {};
+         const tailAmplitude = reactionPose.tailAmplitude || (petting && style.tail ? .17 : .085);
+         const tailSpeed = reactionPose.tailSpeed || (excited ? 7.2 : (petting && style.tail ? 4.6 : 2.25));
+         const tailWag = idleMotionAllowed ? Math.sin(elapsed * tailSpeed) * tailAmplitude : 0;
+         tail.rotation.y = lerp(tail.rotation.y, tailWag * .35, .12);
+         tail.rotation.z = lerp(tail.rotation.z, tailWag, .12);
 
-        updateJump(delta);
-        renderer.render(scene, camera);
-      };
+         const blinkPhase = elapsed % 4.6;
+         const blinkAmount = idleMotionAllowed && blinkPhase > 3.95
+           ? .10 + Math.abs(Math.sin((blinkPhase - 3.95) / .22 * Math.PI)) * .90
+           : 1;
+         const eyePetScale = petting && style.squint ? .54 : 1;
+         eyeGroups.left.scale.y = lerp(eyeGroups.left.scale.y, blinkAmount * eyePetScale, .25);
+         eyeGroups.right.scale.y = lerp(eyeGroups.right.scale.y, blinkAmount * eyePetScale, .25);
+
+         leftFront.rotation.x = lerp(leftFront.rotation.x, reactionPose.leftFrontX + idlePose.leftFrontX, .18);
+         rightFront.rotation.x = lerp(rightFront.rotation.x, reactionPose.rightFrontX + idlePose.rightFrontX, .18);
+         leftFront.rotation.z = lerp(leftFront.rotation.z, reactionPose.leftFrontZ + idlePose.leftFrontZ, .18);
+         rightFront.rotation.z = lerp(rightFront.rotation.z, reactionPose.rightFrontZ + idlePose.rightFrontZ, .18);
+
+         const earJitter = idleMotionAllowed ? Math.sin(elapsed * 3.1) * .012 : 0;
+         const earPress = petting && style.ears ? .20 : 0;
+         ears.left.rotation.z = lerp(ears.left.rotation.z, -.48 - earPress - earJitter + reactionPose.earLeft + idlePose.earLeft, .13);
+         ears.right.rotation.z = lerp(ears.right.rotation.z, .48 + earPress + earJitter + reactionPose.earRight + idlePose.earRight, .13);
+         ears.left.scale.y = lerp(ears.left.scale.y, petting && style.ears ? .90 : 1, .12);
+         ears.right.scale.y = lerp(ears.right.scale.y, petting && style.ears ? .90 : 1, .12);
+
+         muzzle.scale.y = lerp(muzzle.scale.y, .30 * reactionPose.muzzleY * idlePose.muzzleY, .18);
+         nose.scale.y = lerp(nose.scale.y, .13 / Math.max(1, reactionPose.muzzleY * idlePose.muzzleY * .92), .18);
+         const tongueVisible = reactionPose.tongue || idlePose.tongue;
+         tongue.visible = tongueVisible;
+         if (!tongueVisible) { tongue.position.x = 0; tongue.position.y = -.47; }
+         sneezeBits.forEach((bit, index) => {
+           bit.visible = reactionPose.sneeze > 0;
+           if (reactionPose.sneeze > 0) {
+             bit.position.x = [.14, .24, .31][index] + reactionPose.sneeze * [.11, .16, .22][index];
+             bit.position.y = [-.18, -.12, -.03][index] - reactionPose.sneeze * [.02, .04, .06][index];
+           }
+         });
+         renderer.render(scene, camera);
+       };
+
+       window.__fenfen3d = {
+         pat: triggerPat,
+         forceEgg: showEgg,
+         look: (event) => {
+           if (!event) { headTarget.x = 0; headTarget.y = 0; return; }
+           setPointerTarget(event);
+         },
+         stroke: (active) => {
+           pointer.down = !!active;
+           pointer.dragging = !!active;
+           if (active) beginStroke(); else endStroke();
+         },
+         excited: (active) => { excited = !!active; },
+         get lastReaction() { return lastReaction; },
+         get lastEgg() { return lastEgg; },
+         get eggSerial() { return eggSerial; }
+       };
+
+       const eggParam = new URLSearchParams(window.location.search).get('fenfenEgg');
+       if (['flower', 'bone', 'gold'].includes(eggParam)) window.setTimeout(() => showEgg(eggParam), 180);
 
       document.addEventListener('visibilitychange', () => {
         pageVisible = !document.hidden;
@@ -1592,7 +1977,25 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     // 互动音效（克制音量）
     function sfxFlip() { playSweep(19, 12, .16, .11); }
     function sfxPaw() { playTone(16, .12, 'triangle', .15); playTone(21, .16, 'triangle', .15, .09); }
-    function sfxBoop() { playTone(7, .13, 'sine', .11); playTone(12, .2, 'triangle', .08, .045); }
+    function sfxBoop() {
+      const shift = Math.random() * 4 - 2;
+      playTone(7 + shift, .13, 'sine', .11);
+      playTone(12 + shift * .6, .2, 'triangle', .08, .045);
+      if (Math.random() < .18) [19, 24, 28].forEach((semi, index) => playTone(semi + shift, .18, 'sine', .055, index * .07));
+    }
+    function sfxReaction(type) {
+      sfxBoop();
+      if (type === 'sneeze') { playTone(18, .07, 'sawtooth', .09, .02); playTone(12, .11, 'square', .07, .1); }
+      else if (type === 'bow') { playTone(12, .15, 'triangle', .08, .04); playTone(16, .2, 'triangle', .07, .16); }
+      else if (type === 'spin') playSweep(12, 24, .38, .11);
+      else if (type === 'highFive') playTone(24, .12, 'square', .13, .04);
+      else if (type === 'stretch') playSweep(7, 13, .3, .08);
+    }
+    function sfxCombo() { [12, 16, 19, 24].forEach((semi, index) => playTone(semi, .22, 'triangle', .11, index * .075)); }
+    function sfxEgg(kind) {
+      if (kind === 'gold') [19, 24, 28].forEach((semi, index) => playTone(semi, .28, 'sine', .12, index * .09));
+      else { playTone(kind === 'flower' ? 16 : 12, .2, 'triangle', .1); playTone(kind === 'flower' ? 21 : 19, .28, 'sine', .08, .08); }
+    }
     function sfxHeart() { playTone(12, .35, 'triangle', .12); playTone(16, .45, 'triangle', .11, .12); }
     function sfxSuccess() { [0, 4, 7, 12].forEach((semi, i) => playTone(semi + 12, .5, 'triangle', .15, i * .11)); }
     function sfxCelebrate() { [0, 4, 7, 12, 16, 19, 24].forEach((semi, i) => playTone(semi + 12, .65, 'triangle', .16, i * .1)); playTone(0, 1.1, 'triangle', .12, .1); }
@@ -1809,29 +2212,53 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (!fenfenPats || fenfenPats.date !== fenfenPatDate || typeof fenfenPats.count !== 'number') {
       fenfenPats = { date: fenfenPatDate, count: 0, lastPhrase: '' };
     }
-    const fenfenLines = [
-      '汪，今天也想你',
-      '摸摸头，烦恼走开',
-      '你来啦，我就安心了',
-      '今天也要慢慢来呀',
-      '收到你的温柔啦',
-      '把快乐分你一半',
-      '靠近一点，给你充电',
-      '好啦，尾巴摇起来了'
-    ];
-    const fenfenVisitLines = ['你来啦', '小屋给你留着灯', '又见到你啦'];
-    let fenfenBubbleTimer = null;
-    if (typeof fenfenPats.lastPhrase !== 'string') fenfenPats.lastPhrase = '';
-    function nextFenfenLine(lines) {
-      const previousIndex = lines.indexOf(fenfenPats.lastPhrase);
-      return previousIndex < 0 ? lines[0] : lines[(previousIndex + 1) % lines.length];
-    }
-    function fenfenPhrase(count) {
-      if (count === 5) return '第 5 次啦，今天的快乐有记录';
-      if (count === 10) return '第 10 次！你是最会摸摸的人';
-      if (count === 20) return '第 20 次，今天的爱心超标啦';
-      return nextFenfenLine(fenfenLines);
-    }
+     const fenfenLines = [
+       '汪，今天也想你', '摸摸头，烦恼走开', '你来啦，我就安心了', '今天也要慢慢来呀',
+       '收到你的温柔啦', '把快乐分你一半', '靠近一点，给你充电', '好啦，尾巴摇起来了'
+     ];
+     const fenfenVisitLines = ['你来啦', '小屋给你留着灯', '又见到你啦'];
+     const fenfenReactionLines = {
+       jumpWave: ['接住这只挥挥爪', '汪！跳一下给你看', '我有好好回应你哦'],
+       spin: ['转完一圈还是想看你', '小旋风报到', '转呀转，开心不打烊'],
+       bow: ['给你认真作个揖', '收到摸摸，拜托你再来一下', '礼貌粉粉上线'],
+       playBow: ['前爪趴下啦，来玩呀', '这是邀请你玩的姿势', '尾巴摇这么快，是想和你玩'],
+       headTilt: ['这样看我更可爱吗', '歪头把你的心事听清楚', '你说什么？我靠近一点'],
+       shake: ['甩掉小烦恼啦', '耳朵抖抖，精神回来', '抖一抖，快乐就落下来了'],
+       sneeze: ['阿嚏！是你的温柔太痒啦', '不好意思，鼻子先打了个招呼', '阿嚏之后继续陪你'],
+       chaseTail: ['尾巴跑远了，我去追它', '追到尾巴再回来抱抱你', '转两圈，找到今天的快乐'],
+       stretch: ['先伸展一下，再陪你玩', '懒腰伸到心里也松了', '身体拉开，心情也亮啦'],
+       highFive: ['啪！和你击掌成功', '这一下是给你的鼓励', '掌心碰到啦，今天会顺利']
+     };
+     const fenfenReactionWeights = [
+       ['jumpWave', 22], ['spin', 12], ['bow', 10], ['playBow', 10], ['headTilt', 12], ['shake', 9],
+       ['sneeze', 8], ['chaseTail', 7], ['stretch', 10], ['highFive', 10]
+     ];
+     const fenfenEggLines = {
+       flower: '叼朵小花给你，今天也有好心情',
+       bone: '小骨头送到，陪你慢慢玩',
+       gold: '金爪印！今天会有好事'
+     };
+     let fenfenBubbleTimer = null;
+     let fenfenComboTimer = null;
+     let fenfenComboCount = 0;
+     let fenfenPatTimes = [];
+     let fenfenComboUntil = 0;
+     let fenfenComboCooldownUntil = 0;
+     let fenfenSvgLastReaction = '';
+     const fenfenParticleNodes = [];
+     const fenfenParticleSymbols = ['♥', '🐾', '✦', '♪'];
+     if (typeof fenfenPats.lastPhrase !== 'string') fenfenPats.lastPhrase = '';
+     function nextFenfenLine(lines) {
+       const options = lines.filter((line) => line !== fenfenPats.lastPhrase);
+       return (options.length ? options : lines)[Math.floor(Math.random() * (options.length ? options.length : lines.length))];
+     }
+     function fenfenPhrase(count, reaction, combo) {
+       if (count === 5) return combo ? '第 5 次啦，兴奋模式！' : '第 5 次啦，今天的快乐有记录';
+       if (count === 10) return '第 10 次！你是最会摸摸的人';
+       if (count === 20) return '第 20 次，今天的爱心超标啦';
+       if (combo) return '兴奋模式！尾巴要摇出风啦';
+       return nextFenfenLine(fenfenReactionLines[reaction] || fenfenLines);
+     }
     function showFenfenBubble(phrase, persist, bubbleId) {
       const bubble = $('#' + (bubbleId || 'fenfenBubble'));
       if (!bubble) return;
@@ -1852,45 +2279,106 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       bubble.textContent = fenfenPats.count > 0 ? nextFenfenLine(fenfenVisitLines) : '摸摸我';
       bubble.classList.add('show');
     }
-    function patFenfen(event, target, bubbleId) {
-      const photo = target || $('#fenfenPhoto');
-      if (!photo) return;
-      fenfenPats.count += 1;
-      const phrase = fenfenPhrase(fenfenPats.count);
+     function removeFenfenParticle(node) {
+       const index = fenfenParticleNodes.indexOf(node);
+       if (index >= 0) fenfenParticleNodes.splice(index, 1);
+       if (node.isConnected) node.remove();
+     }
+     function spawnFenfenParticles(target, x, y, count, special) {
+       const symbols = special === 'flower' ? ['🌸', '✦', '♥'] : special === 'bone' ? ['🦴', '✦', '♥'] : special === 'gold' ? ['🐾', '✦', '✦'] : fenfenParticleSymbols;
+       for (let i = 0; i < count; i += 1) {
+         while (fenfenParticleNodes.length >= 24) removeFenfenParticle(fenfenParticleNodes[0]);
+         const node = document.createElement('span');
+         node.className = 'fenfen-particle' + (special ? ' is-' + special : '');
+         node.setAttribute('aria-hidden', 'true');
+         node.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+         node.style.left = (x + Math.round(Math.random() * 28 - 14)) + 'px';
+         node.style.top = (y + Math.round(Math.random() * 16 - 8)) + 'px';
+         node.style.setProperty('--particle-drift', Math.round(Math.random() * 74 - 37) + 'px');
+         node.style.setProperty('--particle-size', (13 + Math.random() * (special === 'gold' ? 18 : 12)).toFixed(1) + 'px');
+         node.style.animationDelay = (Math.random() * .18).toFixed(2) + 's';
+         target.appendChild(node);
+         fenfenParticleNodes.push(node);
+         setTimeout(() => removeFenfenParticle(node), special ? 1800 : 1350);
+       }
+     }
+     function activateFenfenCombo(target, bubbleId) {
+       const now = performance.now();
+       if (now < fenfenComboCooldownUntil) return false;
+       fenfenComboUntil = now + 4000;
+       fenfenComboCooldownUntil = now + 9000;
+       if (window.__fenfen3d && window.__fenfen3d.excited) window.__fenfen3d.excited(true);
+       target.classList.add('is-excited');
+       clearTimeout(fenfenComboTimer);
+       fenfenComboTimer = setTimeout(() => {
+         target.classList.remove('is-excited');
+         if (window.__fenfen3d && window.__fenfen3d.excited) window.__fenfen3d.excited(false);
+       }, 4000);
+       const rect = target.getBoundingClientRect();
+       spawnFenfenParticles(target, rect.width / 2, rect.height * .42, 10, 'combo');
+       sfxCombo();
+       return true;
+     }
+     function showFenfenEgg(target, kind, bubbleId, x, y) {
+       if (!target || !fenfenEggLines[kind]) return;
+       const rect = target.getBoundingClientRect();
+       const px = typeof x === 'number' ? x : rect.width * .62;
+       const py = typeof y === 'number' ? y : rect.height * .40;
+       showFenfenBubble(fenfenEggLines[kind], true, bubbleId);
+       spawnFenfenParticles(target, px, py, kind === 'gold' ? 7 : 5, kind);
+       sfxEgg(kind);
+     }
+     function maybeShowFenfenEgg(target, bubbleId, beforeSerial) {
+       const api = window.__fenfen3d;
+       if (api && api.eggSerial !== beforeSerial) {
+         showFenfenEgg(target, api.lastEgg, bubbleId);
+         return api.lastEgg;
+       }
+       if (!api && Math.random() < .05) {
+         const kind = ['flower', 'bone', 'gold'][Math.floor(Math.random() * 3)];
+         showFenfenEgg(target, kind, bubbleId);
+         return kind;
+       }
+       return '';
+     }
+     function patFenfen(event, target, bubbleId) {
+       const photo = target || $('#fenfenPhoto');
+       if (!photo) return;
+       const api = photo.id === 'fenfenPhoto' ? window.__fenfen3d : null;
+       const beforeSerial = api ? api.eggSerial : 0;
+       fenfenPats.count += 1;
+       const reaction = api && api.pat ? api.pat() : (() => {
+         const options = fenfenReactionWeights.filter(([type]) => type !== fenfenSvgLastReaction);
+         const total = options.reduce((sum, [, weight]) => sum + weight, 0);
+         let cursor = Math.random() * total;
+         for (const [type, weight] of options) { cursor -= weight; if (cursor <= 0) { fenfenSvgLastReaction = type; return type; } }
+         fenfenSvgLastReaction = options[options.length - 1][0];
+         return fenfenSvgLastReaction;
+       })();
+       const now = performance.now();
+       fenfenPatTimes = fenfenPatTimes.filter((t) => now - t <= 2500);
+       fenfenPatTimes.push(now);
+       fenfenComboCount = fenfenPatTimes.length;
+       const comboStarted = fenfenComboCount >= 5 && activateFenfenCombo(photo, bubbleId);
+       if (comboStarted) fenfenPatTimes = [];
+       const combo = comboStarted;
+       const egg = maybeShowFenfenEgg(photo, bubbleId, beforeSerial);
+       const phrase = egg ? fenfenEggLines[egg] : fenfenPhrase(fenfenPats.count, reaction || 'jumpWave', combo);
 
       const rect = photo.getBoundingClientRect();
       let x = event && event.clientX ? event.clientX - rect.left : rect.width / 2;
       let y = event && event.clientY ? event.clientY - rect.top : rect.height / 2;
       x = Math.max(18, Math.min(rect.width - 18, x));
       y = Math.max(18, Math.min(rect.height - 18, y));
-      const stamp = document.createElement('span');
-      stamp.className = 'fenfen-paw-stamp';
-      stamp.setAttribute('aria-hidden', 'true');
-      stamp.textContent = '🐾';
-      stamp.style.left = x + 'px';
-      stamp.style.top = y + 'px';
-      photo.appendChild(stamp);
-      sfxBoop();
-      showFenfenBubble(phrase, true, bubbleId || (photo.id === 'toolsFenfen' ? 'toolsFenfenBubble' : 'fenfenBubble'));
-      setTimeout(() => stamp.remove(), 850);
-      for (let i = 0; i < 3; i += 1) {
-        const heart = document.createElement('span');
-        heart.className = 'fenfen-heart-particle';
-        heart.setAttribute('aria-hidden', 'true');
-        heart.textContent = '♥';
-        heart.style.left = (x + (i - 1) * 13) + 'px';
-        heart.style.top = (y - 4 + i * 3) + 'px';
-        heart.style.setProperty('--heart-drift', ((i - 1) * 15 + Math.round(Math.random() * 8 - 4)) + 'px');
-        heart.style.animationDelay = (i * .045) + 's';
-        photo.appendChild(heart);
-        setTimeout(() => heart.remove(), 1250);
-      }
-      photo.classList.remove('is-patted');
+       const displayBubbleId = bubbleId || (photo.id === 'toolsFenfen' ? 'toolsFenfenBubble' : 'fenfenBubble');
+       if (!egg) showFenfenBubble(phrase, true, displayBubbleId);
+       spawnFenfenParticles(photo, x, y, 3 + Math.floor(Math.random() * 5), '');
+       sfxReaction(reaction || 'jumpWave');
+       photo.classList.remove('is-patted');
       void photo.offsetWidth;
       photo.classList.add('is-patted');
       setTimeout(() => photo.classList.remove('is-patted'), 650);
-      if (photo.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.pat();
-      if (fenfenPats.count === 5 || fenfenPats.count === 10 || fenfenPats.count === 20) sfxHeart();
+       if (fenfenPats.count === 5 || fenfenPats.count === 10 || fenfenPats.count === 20) sfxHeart();
     }
     function setFenfenLook(target, event) {
       if (target && target.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.look(event);
@@ -1920,9 +2408,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (!target) return;
       let pointerActive = false;
       let dragging = false;
-      let startX = 0;
-      let startY = 0;
-      let suppressClick = false;
+       let startX = 0;
+       let startY = 0;
+       let suppressClick = false;
+       let strokeClasses = [];
       target.addEventListener('pointerdown', (event) => {
         pointerActive = true;
         dragging = false;
@@ -1934,18 +2423,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         setFenfenLook(target, event);
         if (!pointerActive) return;
         const moved = Math.hypot(event.clientX - startX, event.clientY - startY);
-        if (!dragging && moved > 9) {
-          dragging = true;
-          target.classList.add('is-stroking');
-          if (target.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.stroke(true);
-        }
+         if (!dragging && moved > 9) {
+           dragging = true;
+           target.classList.add('is-stroking');
+           strokeClasses = ['ff-rub', 'ff-squint', 'ff-tail-fast', 'ff-ears-low'].filter(() => Math.random() < .62);
+           strokeClasses.forEach((name) => target.classList.add(name));
+           if (target.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.stroke(true);
+         }
       });
       const endStroke = () => {
         if (dragging) suppressClick = true;
-        if (target.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.stroke(false);
-        pointerActive = false;
-        dragging = false;
-        target.classList.remove('is-stroking');
+         if (target.id === 'fenfenPhoto' && window.__fenfen3d) window.__fenfen3d.stroke(false);
+         pointerActive = false;
+         dragging = false;
+         target.classList.remove('is-stroking', ...strokeClasses);
+         strokeClasses = [];
       };
       target.addEventListener('pointerup', endStroke);
       target.addEventListener('pointercancel', endStroke);
@@ -1991,8 +2483,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       renderSoundToggles();
       const fenfenPhoto = $('#fenfenPhoto');
       if (fenfenPhoto) { initFenfenBubble(); bindFenfenMascot(fenfenPhoto, 'fenfenBubble'); }
-      const toolsFenfen = $('#toolsFenfen');
-      if (toolsFenfen) { initFenfenBubble('toolsFenfenBubble'); bindFenfenMascot(toolsFenfen, 'toolsFenfenBubble'); }
+       const toolsFenfen = $('#toolsFenfen');
+       if (toolsFenfen) { initFenfenBubble('toolsFenfenBubble'); bindFenfenMascot(toolsFenfen, 'toolsFenfenBubble'); }
+       const forcedEgg = new URLSearchParams(window.location.search).get('fenfenEgg');
+       if (['flower', 'bone', 'gold'].includes(forcedEgg)) {
+         if (window.__fenfen3d && window.__fenfen3d.forceEgg) window.__fenfen3d.forceEgg(forcedEgg);
+         const eggTarget = fenfenPhoto || toolsFenfen;
+         if (eggTarget) setTimeout(() => showFenfenEgg(eggTarget, forcedEgg, eggTarget.id === 'toolsFenfen' ? 'toolsFenfenBubble' : 'fenfenBubble'), 220);
+       }
       const bg = $('#bgmToggle');
       if (bg) bg.addEventListener('click', () => {
         if (bgmTimer) { bgmWanted = false; setBgm(false); showToast('背景音乐关了。'); }
