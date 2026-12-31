@@ -529,6 +529,15 @@
        .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transform: translateY(0) scale(1); transition: opacity 180ms ease !important; }
         .fenfen-paw-stamp, .fenfen-heart-particle, .fenfen-particle { display: block !important; animation: none !important; opacity: .7; }
      }
+    .song-player { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 14px 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf8; }
+    .song-play { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 999px; color: #fff; background: var(--terracotta); font-size: 15px; font-weight: 700; cursor: pointer; }
+    .song-play:active { transform: scale(.97); }
+    .song-progress-wrap { flex: 1 1 auto; min-width: 0; }
+    .song-progress { height: 26px; display: flex; align-items: center; cursor: pointer; }
+    .song-progress { position: relative; border-radius: 999px; background: linear-gradient(to bottom, transparent 9px, #eadfce 9px, #eadfce 17px, transparent 17px); overflow: hidden; }
+    .song-progress-fill { height: 8px; width: 0; border-radius: 999px; background: var(--terracotta); transition: width .25s linear; }
+    .song-time { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+    .song-time span:last-child { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
  </style>
 </head>
 <body data-page="tools">
@@ -981,6 +990,7 @@
     let modalTrigger = null;
     let modalCloseTimer = null;
     function openModal(html) {
+      stopSongPlayer();
       const backdrop = $('#modalBackdrop');
       const content = $('#modalContent');
       const close = $('#modalClose');
@@ -998,6 +1008,7 @@
       });
     }
     function closeModal() {
+      stopSongPlayer();
       const backdrop = $('#modalBackdrop');
       if (!backdrop || !backdrop.classList.contains('show') || backdrop.classList.contains('closing')) return;
       backdrop.classList.add('closing');
@@ -1021,23 +1032,264 @@
       openModal('<h3 id="modalTitle">' + escapeHtml(button.dataset.photoTitle) + '</h3><p class="modal-meta">点击照片查看大图</p>' + imageTag(button.dataset.photoSrc, button.dataset.photoAlt));
     }
     function renderCouponDots() { return ''; }
+
+    const SONG_BPM = { lyric: 64, folk: 72, rock: 76 };
+    const SONG_SECTIONS = [
+      { name: '前奏', cycles: 1, kind: 'intro' },
+      { name: '主歌', cycles: 2, kind: 'verse' },
+      { name: '副歌', cycles: 2, kind: 'chorus' },
+      { name: '间奏', cycles: 1, kind: 'interlude' },
+      { name: '主歌', cycles: 2, kind: 'verse2' },
+      { name: '副歌', cycles: 3, kind: 'chorus2' },
+      { name: '尾奏', cycles: 1, kind: 'outro' }
+    ];
+    function songStyleKind(styleText) {
+      return styleText.indexOf('摇滚') >= 0 ? 'rock' : (styleText.indexOf('民谣') >= 0 ? 'folk' : 'lyric');
+    }
+    function songDuration(styleText) {
+      const barDur = 240 / SONG_BPM[songStyleKind(styleText)];
+      return 48 * barDur + 2;
+    }
+    function formatSongTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+    }
+    function buildSongEvents(key, styleText, chordsText) {
+      const romans = chordsText.split('：')[0].split('–').map((r) => r.trim()).filter((r) => romanMap[r]);
+      if (!romans.length) return null;
+      const style = songStyleKind(styleText);
+      const keySemi = keySemitones[keyOrder.indexOf(key) >= 0 ? key : 'C'];
+      const barDur = 240 / SONG_BPM[style];
+      const beat = barDur / 4;
+      const events = [];
+      const sections = [];
+      const add = (t, semi, dur, type, vol) => events.push({ t: t, semi: semi, dur: dur, type: type, vol: vol });
+      let bar = 0;
+      SONG_SECTIONS.forEach((section) => {
+        sections.push({ name: section.name, start: bar * barDur });
+        const totalBars = section.cycles * romans.length;
+        for (let b = 0; b < totalBars; b += 1) {
+          const isLastBar = section.kind === 'outro' && b === totalBars - 1;
+          const roman = isLastBar ? romans[0] : romans[b % romans.length];
+          const info = romanMap[roman];
+          const base = keySemi + info.interval;
+          const iv = info.suffix === 'm' ? [0, 3, 7] : (info.suffix === 'dim' ? [0, 3, 6] : [0, 4, 7]);
+          const tones = iv.map((i) => base + i);
+          const t0 = bar * barDur;
+          const kind = section.kind;
+          const chorus = kind === 'chorus' || kind === 'chorus2';
+          const finalChorusCycle = kind === 'chorus2' && b >= totalBars - romans.length;
+          const fade = kind === 'outro' ? Math.max(.35, 1 - b / totalBars * .65) : 1;
+          // 低音
+          if (style === 'rock' && chorus) {
+            for (let e = 0; e < 8; e += 1) add(t0 + e * beat / 2, base - 12, beat * .45, 'square', .045);
+          } else if (chorus) {
+            [0, 0, 7, 0].forEach((off, i) => add(t0 + i * beat, base - 12 + off, beat * .95, 'sine', .14));
+          } else if (kind === 'verse' || kind === 'verse2') {
+            add(t0, base - 12, beat * 1.9, 'sine', .12);
+            add(t0 + beat * 2, base - 5, beat * 1.9, 'sine', .1);
+          } else {
+            add(t0, base - 12, barDur * .95, 'sine', .1 * fade);
+          }
+          // 铺底和弦
+          if (kind !== 'intro' && kind !== 'outro') {
+            tones.forEach((semi) => add(t0, semi, barDur * .98, 'sine', chorus ? .038 : .026));
+          }
+          // 琶音 / 扫弦 / 柱式
+          const arpVol = (chorus ? .1 : .075) * fade;
+          if (kind === 'outro' && !isLastBar) {
+            [2, 1, 0, 1].forEach((idx, i) => add(t0 + i * beat, tones[idx] + 12, beat * 1.6, 'triangle', .07 * fade));
+          } else if (isLastBar) {
+            tones.forEach((semi, i) => add(t0 + i * .12, semi + 12, 3.4, 'triangle', .085));
+            add(t0, base - 12, 3.4, 'sine', .12);
+            add(t0 + .36, base + 24, 2.8, 'sine', .04);
+          } else if (style === 'folk' && (kind === 'verse' || kind === 'verse2' || chorus)) {
+            [0, 1, 2, 3].forEach((bt) => {
+              tones.forEach((semi, i) => add(t0 + bt * beat + i * .035, semi + 12, beat * .9, 'triangle', chorus ? .07 : .058));
+              if (bt % 2 === 0) add(t0 + bt * beat, base + 19, beat * .8, 'triangle', .04);
+            });
+          } else if (style === 'rock' && chorus) {
+            [0, 2].forEach((bt) => {
+              add(t0 + bt * beat, base, beat * 1.7, 'square', .05);
+              add(t0 + bt * beat, base + 7, beat * 1.7, 'square', .05);
+              add(t0 + bt * beat, base + 12, beat * 1.7, 'triangle', .07);
+            });
+            [0, 1, 2, 1, 0, 1, 2, 1].forEach((idx, e) => add(t0 + e * beat / 2, tones[idx] + 12, beat * .5, 'triangle', .055));
+          } else {
+            let pattern = [0, 1, 2, 1, 0, 1, 2, 1];
+            if (kind === 'intro') pattern = [0, 1, 2, 1, 2, 1, 0, 1];
+            if (kind === 'interlude') pattern = [2, 1, 0, 1, 2, 1, 0, 1];
+            if (kind === 'verse2') pattern = [2, 1, 0, 1, 2, 1, 2, 1];
+            pattern.forEach((idx, e) => {
+              add(t0 + e * beat / 2, tones[idx] + 12, beat * .95, 'triangle', arpVol);
+              if (finalChorusCycle) add(t0 + e * beat / 2, tones[idx] + 24, beat * .6, 'sine', .03);
+            });
+            if (kind === 'verse2') add(t0 + beat * 3.5, base + 14, beat * .9, 'sine', .045);
+            if (kind === 'interlude') add(t0 + beat * 2, base + 19, beat * 1.6, 'sine', .05);
+          }
+          // 副歌高音线（和弦音原创走向，给跟唱留位置）
+          if (chorus) {
+            add(t0, tones[2] + 12, beat * 1.85, 'triangle', .085);
+            add(t0 + beat * 2, tones[1] + 12, beat * 1.85, 'triangle', .08);
+            if (finalChorusCycle) add(t0 + beat * 3, tones[2] + 12, beat * .9, 'sine', .05);
+          }
+          bar += 1;
+        }
+      });
+      events.sort((a, b) => a.t - b.t);
+      return { events: events, sections: sections, duration: bar * barDur + 2 };
+    }
+    let songState = null;
+    let songActiveOsc = [];
+    let songDuckedBgm = false;
+    function songPosition() {
+      if (!songState) return 0;
+      if (!songState.playing) return songState.offset;
+      return Math.min(songState.duration, getAudio().currentTime - songState.startedAt);
+    }
+    function songSectionAt(pos) {
+      if (!songState) return '';
+      let name = songState.sections[0].name;
+      songState.sections.forEach((s) => { if (pos >= s.start) name = s.name; });
+      return name;
+    }
+    function updateSongUi() {
+      const btn = $('[data-song-toggle]');
+      if (!btn || !songState) return;
+      const pos = songPosition();
+      const fill = $('.song-progress-fill');
+      if (fill) fill.style.width = (songState.duration ? pos / songState.duration * 100 : 0) + '%';
+      const timeEl = $('[data-song-time]');
+      if (timeEl) timeEl.textContent = formatSongTime(pos) + ' / ' + formatSongTime(songState.duration);
+      const secEl = $('[data-song-section]');
+      if (secEl) secEl.textContent = songState.ended ? '播完啦 · 完整伴奏版' : (songSectionAt(pos) + ' · 完整伴奏版（合成音色）');
+      const label = $('[data-song-label]', btn);
+      if (label) label.textContent = songState.playing ? '暂停' : (songState.ended ? '重播' : (pos > .5 ? '继续' : '播放完整伴奏'));
+      const icon = $('[data-song-icon]', btn);
+      if (icon) icon.textContent = songState.playing ? '⏸' : (songState.ended ? '↻' : '▶');
+      btn.setAttribute('aria-label', songState.playing ? '暂停伴奏' : '播放完整伴奏');
+    }
+    function songToneAt(ev, when) {
+      const ctx = getAudio();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ev.type;
+      osc.frequency.value = noteFrequency(ev.semi);
+      gain.gain.setValueAtTime(.0001, when);
+      gain.gain.exponentialRampToValueAtTime(ev.vol, when + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, when + ev.dur);
+      osc.connect(gain).connect(masterGain);
+      osc.start(when);
+      osc.stop(when + ev.dur + .05);
+      songActiveOsc.push(osc);
+      osc.onended = () => { songActiveOsc = songActiveOsc.filter((o) => o !== osc); };
+    }
+    function restoreSongBgm() {
+      if (songDuckedBgm) {
+        songDuckedBgm = false;
+        if (bgmWanted && !soundMuted && !bgmTimer) setBgm(true);
+      }
+    }
+    function songTick() {
+      if (!songState || !songState.playing) return;
+      const pos = songPosition();
+      while (songState.idx < songState.events.length && songState.events[songState.idx].t < pos + .7) {
+        const ev = songState.events[songState.idx];
+        songToneAt(ev, Math.max(getAudio().currentTime, songState.startedAt + ev.t));
+        songState.idx += 1;
+      }
+      if (pos >= songState.duration) {
+        songState.playing = false;
+        songState.ended = true;
+        songState.offset = songState.duration;
+        clearInterval(songState.timer); songState.timer = null;
+        restoreSongBgm();
+      }
+      updateSongUi();
+    }
+    function startSongPlayer(fromOffset) {
+      unlockAudio();
+      if (bgmTimer) { songDuckedBgm = true; setBgm(false); }
+      songState.offset = fromOffset;
+      songState.ended = false;
+      songState.playing = true;
+      songState.idx = 0;
+      while (songState.idx < songState.events.length && songState.events[songState.idx].t < fromOffset - .01) songState.idx += 1;
+      songState.startedAt = getAudio().currentTime + .06 - fromOffset;
+      clearInterval(songState.timer);
+      songState.timer = setInterval(songTick, 200);
+      songTick();
+      updateSongUi();
+    }
+    function pauseSongPlayer() {
+      if (!songState || !songState.playing) return;
+      songState.offset = songPosition();
+      songState.playing = false;
+      clearInterval(songState.timer); songState.timer = null;
+      songActiveOsc.forEach((osc) => { try { osc.stop(); } catch (error) {} });
+      songActiveOsc = [];
+      restoreSongBgm();
+      updateSongUi();
+    }
+    function stopSongPlayer() {
+      if (!songState) return;
+      pauseSongPlayer();
+      songState.offset = 0;
+      songState.ended = false;
+      updateSongUi();
+    }
+    function ensureSongState(btn) {
+      const sig = btn.dataset.key + '|' + btn.dataset.style + '|' + btn.dataset.chords;
+      if (songState && songState.sig === sig) return true;
+      stopSongPlayer();
+      const built = buildSongEvents(btn.dataset.key, btn.dataset.style, btn.dataset.chords);
+      if (!built) return false;
+      songState = { sig: sig, events: built.events, sections: built.sections, duration: built.duration,
+                    idx: 0, offset: 0, startedAt: 0, playing: false, ended: false, timer: null };
+      return true;
+    }
+    function toggleSongPlayer(btn) {
+      if (soundMuted) { showToast('现在是静音，先打开声音再听。'); return; }
+      if (!ensureSongState(btn)) return;
+      if (songState.playing) { pauseSongPlayer(); return; }
+      const from = songState.ended ? 0 : songState.offset;
+      startSongPlayer(from);
+      if (from === 0) showToast('完整伴奏版开始啦，慢慢听（合成音色）。');
+    }
+    function seekSongPlayer(event) {
+      const bar = event.target.closest('[data-song-seek]');
+      const btn = $('[data-song-toggle]');
+      if (!bar || !btn || !ensureSongState(btn)) return;
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      const target = ratio * songState.duration;
+      if (songState.playing) {
+        songActiveOsc.forEach((osc) => { try { osc.stop(); } catch (error) {} });
+        songActiveOsc = [];
+        startSongPlayer(target);
+      } else {
+        songState.offset = target;
+        songState.ended = false;
+        updateSongUi();
+      }
+    }
+    window.__songPlayer = {
+      get playing() { return !!(songState && songState.playing); },
+      get ended() { return !!(songState && songState.ended); },
+      get position() { return songPosition(); },
+      get duration() { return songState ? songState.duration : 0; },
+      get section() { return songSectionAt(songPosition()); }
+    };
+
     function songModal(item) {
+      const dur = formatSongTime(songDuration(item.style));
       return '<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">今日一首 · ' + escapeHtml(item.style) + '</p>' +
         '<div class="content-block"><strong>歌：</strong>' + escapeHtml(item.song) + '<br><strong>建议伴奏调：</strong>' + escapeHtml(item.key) + '（方便伴奏的建议调，不是原调）<br><strong>和弦走向：</strong>' + escapeHtml(item.chords) + '</div>' +
-        '<p>' + escapeHtml(item.why) + '</p><div class="inline-actions"><button class="btn terracotta" type="button" data-song-accomp data-key="' + escapeHtml(item.key.split(' ')[0]) + '" data-style="' + escapeHtml(item.style) + '" data-chords="' + escapeHtml(item.chords) + '">♪ 听听伴奏</button><button class="btn" type="button" data-preset-key="' + escapeHtml(item.key.split(' ')[0]) + '" data-preset-style="' + escapeHtml(item.style) + '">在琴边试试</button></div>';
-    }
-    function playSongAccompaniment(key, styleText, chordsText) {
-      if (soundMuted) { showToast('现在是静音，先打开音效再听。'); return; }
-      const romans = chordsText.split('：')[0].split('–').map((r) => r.trim()).filter((r) => romanMap[r]);
-      if (!romans.length) return;
-      const style = styleText.includes('摇滚') ? 'rock' : (styleText.includes('民谣') ? 'folk' : 'lyric');
-      const savedKey = currentKey;
-      currentKey = keyOrder.includes(key) ? key : 'C';
-      const chords = romans.map(chordInfo);
-      currentKey = savedKey;
-      unlockAudio();
-      chords.forEach((chord, index) => setTimeout(() => playChord(chord, style), index * 950));
-      showToast('正在播放这首歌的伴奏走向（合成音色）');
+        '<p>' + escapeHtml(item.why) + '</p>' +
+        '<div class="song-player"><button class="song-play" type="button" data-song-toggle data-key="' + escapeHtml(item.key.split(' ')[0]) + '" data-style="' + escapeHtml(item.style) + '" data-chords="' + escapeHtml(item.chords) + '" aria-label="播放完整伴奏"><span data-song-icon aria-hidden="true">▶</span><span data-song-label>播放完整伴奏</span></button>' +
+        '<div class="song-progress-wrap"><div class="song-progress" data-song-seek role="slider" aria-label="伴奏进度"><div class="song-progress-fill"></div></div>' +
+        '<div class="song-time"><span data-song-section>完整伴奏版（合成音色，不是原唱录音）</span><span data-song-time>0:00 / ' + dur + '</span></div></div></div>' +
+        '<div class="inline-actions"><button class="btn" type="button" data-preset-key="' + escapeHtml(item.key.split(' ')[0]) + '" data-preset-style="' + escapeHtml(item.style) + '">在琴边试试</button></div>';
     }
     function renderWishResult() {
       const result = $('#wishResult'); if (!result) return;
@@ -1287,7 +1539,7 @@
       soundMuted = muted;
       store.set('soundMutedV3', muted);
       if (masterGain) masterGain.gain.value = muted ? 0 : 1;
-      if (muted) setBgm(false);
+      if (muted) { setBgm(false); pauseSongPlayer(); }
       renderSoundToggles();
     }
     window.__jessieSound = {
@@ -1708,8 +1960,9 @@
       $('#modalBackdrop').addEventListener('click', (event) => { if (event.target === $('#modalBackdrop')) closeModal(); });
       document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
       $('#modalContent').addEventListener('click', (event) => {
-        const accomp = event.target.closest('[data-song-accomp]');
-        if (accomp) playSongAccompaniment(accomp.dataset.key, accomp.dataset.style, accomp.dataset.chords);
+        const songToggle = event.target.closest('[data-song-toggle]');
+        if (songToggle) toggleSongPlayer(songToggle);
+        if (event.target.closest('[data-song-seek]')) seekSongPlayer(event);
         const preset = event.target.closest('[data-preset-key]');
         if (preset) {
           const style = preset.dataset.presetStyle.includes('摇滚') ? 'rock' : (preset.dataset.presetStyle.includes('民谣') ? 'folk' : 'lyric');
