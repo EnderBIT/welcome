@@ -561,6 +561,20 @@
               <button class="fenfen-photo-button fenfen-mascot" id="fenfenPhoto" type="button" aria-label="摸摸粉粉">
                 <canvas class="fenfen-3d-canvas" id="fenfen3dCanvas" aria-hidden="true"></canvas>
                 <svg class="fenfen-svg" viewBox="0 0 400 250" role="img" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ff-crown" x2="0" y2="1">
+      <stop stop-color="#a95737"/><stop offset=".5" stop-color="#b36c51"/>
+    </linearGradient>
+    <linearGradient id="ff-ear-coat" x2="0" y2="1">
+      <stop offset=".38" stop-color="#b36c51"/><stop offset=".87" stop-color="#492c2c"/>
+    </linearGradient>
+    <linearGradient id="ff-sock" x2="0" y2="1">
+      <stop offset=".32" stop-color="#b36c51"/><stop offset=".51" stop-color="#dddce8"/>
+    </linearGradient>
+    <linearGradient id="ff-strap" x2="0" y2="1">
+      <stop stop-color="#bc5893"/><stop offset="1" stop-color="#d63384"/>
+    </linearGradient>
+  </defs>
   <rect x="0" y="0" width="400" height="250" rx="18" fill="#f2d8c8"/>
   <circle cx="72" cy="67" r="52" fill="#f7bfae" opacity=".52"/>
   <circle cx="332" cy="70" r="66" fill="#e8b66f" opacity=".35"/>
@@ -570,64 +584,60 @@
   <path d="M82 210c26-17 57-19 86-12 34 8 67 7 101-2 29-8 58-5 77 12-23 18-55 23-91 19-42-4-77-2-112 2-28 3-48-2-61-19z" fill="#e89c8c" opacity=".52"/>
   <g class="ff-dog">
     <g class="ff-tail">
-      <path d="M276 163c31-18 66-10 70 17 4 25-22 43-47 34-15-5-19-18-9-28 9-9 24-8 34 1" fill="none" stroke="#7c4526" stroke-width="21" stroke-linecap="round"/>
-      <path d="M324 184c13 3 17 12 9 21-5 6-12 10-19 10" fill="none" stroke="#f5f0e9" stroke-width="21" stroke-linecap="round"/>
+      <path d="M276 163c31-18 66-10 70 17 4 25-22 43-47 34-15-5-19-18-9-28 9-9 24-8 34 1" fill="none" stroke="#b36c51" stroke-width="21" stroke-linecap="round"/>
+      <path d="M324 184c13 3 17 12 9 21-5 6-12 10-19 10" fill="none" stroke="#dddce8" stroke-width="21" stroke-linecap="round"/>
     </g>
     <g class="ff-body">
-      <path d="M144 120c11-29 35-42 66-42 38 0 66 16 76 49 8 28 4 60-10 79-16 22-47 28-78 23-34-5-58-22-63-49-5-21-1-42 9-60z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
-      <path class="ff-backpatch" d="M147 119c13-25 37-36 63-37 20 0 39 6 51 18-11 20-29 29-51 31-26 2-48-1-63-12z" fill="#7c4526"/>
-      <path d="M148 151c-9 12-13 28-8 43 4 12 18 16 30 8 8-6 10-17 6-28-4-12-13-20-28-23z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
-      <path d="M255 151c12 7 20 21 19 36-1 14-15 21-29 15-11-4-15-15-12-27 3-12 10-21 22-24z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
-      <path class="ff-chest" d="M185 119c18-12 43-10 57 6 13 15 16 42 11 66-4 20-19 31-38 31-23 0-41-16-43-41-2-27 2-50 13-62z" fill="#f5f0e9"/>
-      <path class="ff-left-leg" d="M166 130c-5 22-6 52-3 72 2 13 12 18 22 14 8-3 11-12 10-22l-1-64z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
-      <g class="ff-paw">
-        <path d="M236 133c11 5 17 16 17 29l-2 30c-1 10-8 17-18 14-8-2-11-10-10-19l2-25c0-12 2-23 11-29z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
-        <path d="M236 190l-1 7M244 189l-1 7M251 187l-1 6" stroke="#b06a35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M145 133Q157 96 204 96T263 133C280 157 293 192 274 212Q262 226 204 226T134 212C115 192 128 157 145 133Z" fill="#b36c51" stroke="#894f40" stroke-width="3"/>
+      <path class="ff-backpatch" d="M154 157C126 171 122 213 160 217L177 195ZM254 157C282 171 286 213 248 217L231 195Z" fill="#a95737" opacity=".64"/>
+      <path class="ff-chest" d="M169 116Q204 103 239 116L229 136L224 134Q221 144 216 149L215 146L205 171Q198 164 193 148L190 151L183 135L179 137Z" fill="#dddce8"/>
+      <g class="ff-left-leg">
+        <path d="M160 144C150 161 163 184 162 204C148 217 155 227 173 227S197 217 184 205C181 184 196 166 187 146" fill="url(#ff-sock)" stroke="#894f40" stroke-width="2.5"/>
+        <path d="M168 216l-2 8M178 216l1 8" stroke="#836568" stroke-width="2" stroke-linecap="round"/>
       </g>
-      <path d="M163 213c-3 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
-      <path d="M232 211c-2 8 5 14 16 14 10 0 17-5 17-12 0-6-6-10-14-10-9 0-16 2-19 8z" fill="#f5f0e9" stroke="#7c4526" stroke-width="3"/>
+      <g class="ff-paw">
+        <path d="M248 144C258 161 245 184 246 204C260 217 253 227 235 227S211 217 224 205C227 184 212 166 221 146" fill="url(#ff-sock)" stroke="#894f40" stroke-width="2.5"/>
+        <path d="M240 216l2 8M230 216l-1 8" stroke="#836568" stroke-width="2" stroke-linecap="round"/>
+      </g>
       <g class="ff-harness">
-        <path d="M169 126L204 164L239 126" fill="none" stroke="#7b8385" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M169 126L204 164L239 126" fill="none" stroke="#cf2e7f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M165 130L204 171L243 130" fill="none" stroke="#7b8385" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M165 130L204 171L243 130" fill="none" stroke="url(#ff-strap)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M158 174Q204 189 258 174" fill="none" stroke="#7b8385" stroke-width="14" stroke-linecap="round"/>
-        <path d="M158 174Q204 189 258 174" fill="none" stroke="#cf2e7f" stroke-width="9" stroke-linecap="round"/>
-        <rect x="194" y="154" width="20" height="17" rx="3" fill="#7b8385"/>
-        <rect x="199" y="158" width="10" height="9" rx="2" fill="#a51f5d"/>
+        <path d="M158 174Q204 189 258 174" fill="none" stroke="url(#ff-strap)" stroke-width="9" stroke-linecap="round"/>
+        <rect x="194" y="161" width="20" height="17" rx="3" fill="#555863"/>
+        <rect x="199" y="165" width="10" height="9" rx="2" fill="#963966"/>
         <rect x="251" y="157" width="18" height="24" rx="3" fill="#7b8385" transform="rotate(-8 260 169)"/>
       </g>
-      <path d="M173 214l-2 8M183 214l-1 8M242 214l-2 8M252 214l-1 8" stroke="#b06a35" stroke-width="2" stroke-linecap="round"/>
     </g>
     <g class="ff-head">
       <g class="ff-ear-l">
-         <path d="M168 66Q151 55 138 62Q130 67 136 80L146 119Q149 129 156 121L176 85Z" fill="#b06a35" stroke="#7c4526" stroke-width="3" stroke-linejoin="round"/>
-         <path d="M153 72Q145 67 141 72L149 108Q151 114 155 109L166 84Z" fill="#b77860"/>
-         <path d="M149 105L155 109Q151 119 148 113L145 103Z" fill="#7c4526"/>
+        <path d="M174 56Q172 28 157 37L130 54Q118 61 124 76L135 98Q139 106 143 97L154 69Q159 57 174 56Z" fill="url(#ff-ear-coat)" stroke="#492c2c" stroke-opacity=".65" stroke-width="3"/>
+        <path d="M153 53Q138 60 141 76L150 62Z" fill="#c47a5c"/>
       </g>
       <g class="ff-ear-r">
-         <path d="M240 66Q257 55 270 62Q278 67 272 80L262 119Q259 129 252 121L232 85Z" fill="#b06a35" stroke="#7c4526" stroke-width="3" stroke-linejoin="round"/>
-         <path d="M255 72Q263 67 267 72L259 108Q257 114 253 109L242 84Z" fill="#b77860"/>
-         <path d="M259 105L253 109Q257 119 260 113L263 103Z" fill="#7c4526"/>
+        <path d="M234 56Q236 28 251 37L278 54Q290 61 284 76L273 98Q269 106 265 97L254 69Q249 57 234 56Z" fill="url(#ff-ear-coat)" stroke="#492c2c" stroke-opacity=".65" stroke-width="3"/>
+        <path d="M255 53Q270 60 267 76L258 62Z" fill="#c47a5c"/>
       </g>
-      <path d="M151 55c14-19 39-27 63-24 29 3 49 19 55 43 6 25-4 48-25 60-22 13-61 11-81-4-21-16-27-48-13-75z" fill="#b06a35" stroke="#7c4526" stroke-width="3"/>
-      <path class="ff-backpatch" d="M164 51c15-16 38-21 59-18 15 2 28 8 37 18-11 10-25 15-42 16-24 1-40-4-54-16z" fill="#7c4526"/>
+      <path d="M146 87C146 51 170 24 204 24S262 51 262 87C262 120 237 144 204 144S146 120 146 87Z" fill="url(#ff-crown)" stroke="#894f40" stroke-width="3"/>
       <g class="ff-eye ff-eye-l">
         <circle class="ff-eye-white" cx="176" cy="81" r="14" fill="#281c1c"/>
         <circle class="ff-pupil" cx="179" cy="82" r="7" fill="#100d0e"/>
-        <circle cx="171" cy="76" r="4" fill="#f5f0e9"/>
-        <circle cx="182" cy="87" r="2" fill="#f5f0e9"/>
-        <path class="ff-happy-eye" d="M162 79Q176 66 190 78" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="171" cy="76" r="4" fill="#fdfaff"/>
+        <circle cx="182" cy="87" r="2" fill="#fdfaff"/>
+        <path class="ff-happy-eye" d="M162 79Q176 66 190 78" fill="none" stroke="#492c2c" stroke-width="3" stroke-linecap="round"/>
       </g>
       <g class="ff-eye ff-eye-r">
         <circle class="ff-eye-white" cx="234" cy="79" r="14" fill="#281c1c"/>
         <circle class="ff-pupil" cx="231" cy="80" r="7" fill="#100d0e"/>
-        <circle cx="229" cy="74" r="4" fill="#f5f0e9"/>
-        <circle cx="240" cy="85" r="2" fill="#f5f0e9"/>
-        <path class="ff-happy-eye" d="M220 77Q234 64 248 76" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="229" cy="74" r="4" fill="#fdfaff"/>
+        <circle cx="240" cy="85" r="2" fill="#fdfaff"/>
+        <path class="ff-happy-eye" d="M220 77Q234 64 248 76" fill="none" stroke="#492c2c" stroke-width="3" stroke-linecap="round"/>
       </g>
-      <path d="M181 102Q204 91 227 103Q234 113 226 124Q204 136 181 124Q174 113 181 102Z" fill="#ddd6cf"/>
-      <ellipse cx="204" cy="105" rx="12" ry="8" fill="#171315"/>
-      <ellipse cx="208" cy="102" rx="4" ry="2.5" fill="#f5f0e9" opacity=".9"/>
-      <path d="M204 112c0 7-5 10-11 11M204 112c0 7 6 10 12 10M193 123c7 6 15 6 22 0" fill="none" stroke="#5a3022" stroke-width="3" stroke-linecap="round"/>
+      <path d="M183 102Q204 91 225 102Q233 113 225 124Q204 136 183 124Q175 113 183 102Z" fill="#d6d7d9"/>
+      <path d="M190 113l-19-2M190 117l-18 2M218 113l19-2M218 117l18 2" stroke="#664441" opacity=".48"/>
+      <ellipse cx="204" cy="105" rx="11" ry="8" fill="#171315"/>
+      <ellipse cx="208" cy="102" rx="4" ry="2.5" fill="#fdfaff" opacity=".9"/>
+      <path d="M204 112V119Q197 126 191 120M204 119Q211 126 217 120" fill="none" stroke="#492c2c" stroke-width="3" stroke-linecap="round"/>
     </g>
   </g>
 </svg>
@@ -736,23 +746,77 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
 
       const palette = {
-        coat: 0xb06a35,
-        coatLight: 0xc1814b,
-        coatDark: 0x7c4526,
-        earInner: 0xb77860,
-        white: 0xf5f0e9,
-        muzzle: 0xddd6cf,
+        coat: 0xb36c51,
+        crown: 0xa95737,
+        earTip: 0x492c2c,
+        earInner: 0xc47a5c,
+        white: 0xdddce8,
+        muzzle: 0xd6d7d9,
         nose: 0x171315,
         eye: 0x281c1c,
-        eyeLine: 0x5a3022,
-        pink: 0xcf2e7f,
-        pinkDark: 0xa51f5d,
+        eyeLine: 0x492c2c,
+        pink: 0xbc5893,
+        pinkBright: 0xd63384,
+        pinkDark: 0x963966,
         trim: 0x7b8385,
-        buckle: 0x687174,
+        buckle: 0x555863,
         bed: 0xe5b56e,
-        bedLight: 0xf4ce85,
-        green: 0x173f3b
+        bedLight: 0xf4ce85
       };
+      const dye = {};
+      for (const key in palette) dye[key] = new THREE.Color(palette[key]);
+      const fade = THREE.MathUtils.smoothstep;
+
+      // Linear, mipmapped color multipliers double as height maps.
+      const texture = (size, draw) => {
+        const tile = document.createElement('canvas');
+        tile.width = tile.height = size;
+        draw(tile.getContext('2d'), size);
+        const map = new THREE.CanvasTexture(tile);
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        return map;
+      };
+      const furMap = texture(256, (ctx, size) => {
+        ctx.fillStyle = '#fafafa';
+        ctx.fillRect(0, 0, size, size);
+        ctx.lineCap = 'round';
+        ctx.lineWidth = .75;
+        const random = THREE.MathUtils.seededRandom;
+        random(731);
+        for (const tone of ['#e8e5e2', '#f4f2f0', '#ffffff']) {
+          ctx.strokeStyle = tone;
+          ctx.beginPath();
+          for (let i = 0; i < 1800; i++) {
+            const x = random() * size, y = random() * size;
+            const dx = random() * 2 - 1 + Math.sin(x * Math.PI / 32) * .8;
+            const dy = 2 + random() * 4;
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + dx, y + dy);
+            if (y + dy > size) {
+              ctx.moveTo(x, y - size);
+              ctx.lineTo(x + dx, y + dy - size);
+            }
+          }
+          ctx.stroke();
+        }
+      });
+      // Keep the same strands on the bib, socks and muzzle, just barely tinted.
+      const paleMap = texture(256, (ctx, size) => {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.globalAlpha = .24;
+        ctx.drawImage(furMap.image, 0, 0);
+      });
+      const weave = texture(128, (ctx, size) => {
+        ctx.fillStyle = '#fafafa';
+        ctx.fillRect(0, 0, size, size);
+        for (let i = 0; i < size; i += 4) {
+          ctx.fillStyle = '#dedede';
+          ctx.fillRect(i, 0, 1, size);
+          ctx.fillStyle = '#eeeeee';
+          ctx.fillRect(0, i, size, 2);
+        }
+      });
 
       const material = (color, roughness = .82) => new THREE.MeshStandardMaterial({
         color,
@@ -760,26 +824,30 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         metalness: 0
       });
 
+      const fur = new THREE.MeshStandardMaterial({
+        vertexColors: true, map: furMap, bumpMap: furMap, bumpScale: .003, roughness: .93
+      });
+      const paleFur = new THREE.MeshStandardMaterial({
+        vertexColors: true, map: paleMap, bumpMap: paleMap, bumpScale: .001, roughness: .93
+      });
       const mats = {
-        coat: material(palette.coat),
-        coatLight: material(palette.coatLight),
-        coatDark: material(palette.coatDark),
-        earInner: material(palette.earInner),
         white: material(palette.white),
-        muzzle: material(palette.muzzle),
-        nose: material(palette.nose, .55),
-        eye: material(palette.eye, .5),
+        muzzle: new THREE.MeshStandardMaterial({ color: palette.muzzle, map: paleMap, roughness: .94 }),
+        nose: material(palette.nose, .24),
+        eye: material(palette.eye, .26),
         eyeLine: material(palette.eyeLine, .65),
-        pink: material(palette.pink),
+        pink: new THREE.MeshStandardMaterial({ vertexColors: true, map: weave, bumpMap: weave, bumpScale: .009, roughness: .76 }),
         pinkDark: material(palette.pinkDark),
-        trim: material(palette.trim, .62),
-        buckle: material(palette.buckle, .55),
+        pad: material(0x935f60),
+        tongue: material(0xe78393, .46),
+        trim: material(palette.trim, .48),
+        buckle: material(palette.buckle, .36),
         bed: material(palette.bed),
         bedLight: material(palette.bedLight)
       };
 
       const makeEllipsoid = (parent, position, scale, mat, segments = 32) => {
-        const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, segments, Math.max(16, segments / 2)), mat);
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, segments, Math.max(6, segments / 2)), mat);
         mesh.position.set(position[0], position[1], position[2]);
         mesh.scale.set(scale[0], scale[1], scale[2]);
         mesh.castShadow = true;
@@ -802,9 +870,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
       const addCurveTube = (parent, points, radius, mat, tubularSegments = 20) => {
         const curve = new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3(point[0], point[1], point[2])));
-        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegments, radius, 10, false), mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegments, radius, 6, false), mat);
         parent.add(mesh);
         return mesh;
       };
@@ -819,32 +885,57 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         return mesh;
       };
 
-      const makePanel = (points, depth, mat) => {
-        const shape = new THREE.Shape();
-        shape.moveTo(points[0][0], points[0][1]);
-        points.slice(1).forEach((point) => shape.lineTo(point[0], point[1]));
-        shape.closePath();
-        const geometry = new THREE.ExtrudeGeometry(shape, {
-          depth,
-          bevelEnabled: true,
-          bevelSegments: 2,
-          bevelSize: .025,
-          bevelThickness: .02,
-          curveSegments: 4
-        });
-        geometry.translate(0, 0, -depth / 2);
+      // Rejoin normals across the UV cut after sculpting the rings.
+      const skin = (parent, geometry, colors, mat = fur) => {
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        geometry.computeVertexNormals();
+        const { normal } = geometry.attributes;
+        const lathe = geometry.type === 'LatheGeometry';
+        const stride = lathe ? geometry.parameters.points.length : geometry.parameters.radialSegments + 1;
+        const a = new THREE.Vector3(), b = new THREE.Vector3();
+        for (let i = 0; i < normal.count; i += stride) {
+          if (lathe) {
+            normal.setXYZ(i, 0, -1, 0);
+            normal.setXYZ(i + stride - 1, 0, 1, 0);
+          }
+        }
+        for (let i = 0; i < (lathe ? stride : normal.count); i += lathe ? 1 : stride) {
+          const j = i + (lathe ? normal.count - stride : stride - 1);
+          a.fromBufferAttribute(normal, i).add(b.fromBufferAttribute(normal, j)).normalize();
+          normal.setXYZ(i, a.x, a.y, a.z);
+          normal.setXYZ(j, a.x, a.y, a.z);
+        }
         const mesh = new THREE.Mesh(geometry, mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        mesh.castShadow = mesh.receiveShadow = true;
+        parent.add(mesh);
         return mesh;
       };
 
-      // Lighting keeps the brown coat warm while the transparent canvas can sit in any hero section.
-      scene.add(new THREE.AmbientLight(0xffe4c6, 1.55));
-      scene.add(new THREE.HemisphereLight(0xfff1d7, palette.green, .72));
+      // Bottom-to-top profiles: height, half-width, half-depth, forward offset.
+      const loft = (parent, rows, sides, sculpt, mat = fur) => {
+        const sample = (points) => new THREE.CatmullRomCurve3(points, false, 'catmullrom').getPoints((rows.length - 1) * 3);
+        const profile = sample(rows.map(([y, w, d]) => new THREE.Vector3(w, y, d)));
+        const axis = sample(rows.map(([y, , , z]) => new THREE.Vector3(0, y, z)));
+        const geometry = new THREE.LatheGeometry(profile, sides, -Math.PI);
+        const { position } = geometry.attributes;
+        const p = new THREE.Vector3(), color = new THREE.Color(), colors = [];
+        for (let i = 0; i < position.count; i++) {
+          const j = i % profile.length;
+          const front = Math.cos(Math.floor(i / profile.length) * 2 * Math.PI / sides - Math.PI);
+          p.set(position.getX(i), profile[j].y, axis[j].z + front * profile[j].z);
+          sculpt(p, color, front);
+          position.setXYZ(i, p.x, p.y, p.z);
+          color.toArray(colors, i * 3);
+        }
+        return skin(parent, geometry, colors, mat);
+      };
 
-      const keyLight = new THREE.DirectionalLight(0xffe0b8, 2.25);
-      keyLight.position.set(-3.5, 5.6, 4.2);
+      // Neutral daylight: near-unit diffuse response on the face, headroom on white fur.
+      scene.add(new THREE.AmbientLight(0xffffff, 1.28));
+      scene.add(new THREE.HemisphereLight(0xfffcfb, 0xe3e5fa, .88));
+
+      const keyLight = new THREE.DirectionalLight(0xfffaf6, 1.62);
+      keyLight.position.set(-3.5, 4.8, 5.6);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 768;
       keyLight.shadow.mapSize.height = 768;
@@ -856,9 +947,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       keyLight.shadow.camera.near = .1;
       keyLight.shadow.camera.far = 14;
       keyLight.shadow.bias = -.0005;
+      keyLight.shadow.normalBias = .012;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0xfff4e8, .78);
+      const fillLight = new THREE.DirectionalLight(0xf3f6ff, .63);
       fillLight.position.set(3.4, 2.5, 3.8);
       scene.add(fillLight);
 
@@ -897,108 +989,161 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       dog.position.y = .04;
       scene.add(dog);
 
-      // Body: a white, narrow-shouldered pear shape with brown shoulder and side patches.
+      // One surface from the seated haunches through the white bib and into the neck.
       const bodyGroup = new THREE.Group();
       bodyGroup.position.y = 1.08;
-      const body = makeEllipsoid(bodyGroup, [0, .12, 0], [.92, 1.12, .76], mats.white, 36);
-      const lowerBody = makeEllipsoid(bodyGroup, [0, -.48, .02], [1.06, .76, .78], mats.white, 34);
-      const neckWhite = makeEllipsoid(bodyGroup, [0, .57, .56], [.69, .47, .34], mats.white, 30);
-      const chest = makeEllipsoid(bodyGroup, [0, .02, .77], [.50, .78, .13], mats.white, 32);
-      chest.rotation.z = -.025;
-      const shoulderPatchRight = makeEllipsoid(bodyGroup, [.56, .34, .63], [.42, .55, .18], mats.coatDark, 28);
-      shoulderPatchRight.rotation.z = -.18;
-      const shoulderPatchLeft = makeEllipsoid(bodyGroup, [-.56, .34, .63], [.42, .55, .18], mats.coat, 28);
-      shoulderPatchLeft.rotation.z = .18;
-      const sidePatch = makeEllipsoid(bodyGroup, [.82, -.12, .36], [.32, .62, .30], mats.coat, 28);
-      sidePatch.rotation.z = -.12;
-      const farSidePatch = makeEllipsoid(bodyGroup, [-.82, -.12, .32], [.30, .60, .28], mats.coatDark, 28);
-      farSidePatch.rotation.z = .12;
-      const backPatch = makeEllipsoid(bodyGroup, [-.08, .34, -.66], [.92, .78, .12], mats.coatDark, 28);
-      backPatch.rotation.z = -.08;
       dog.add(bodyGroup);
-
-      // Hind legs stay tucked under the pear-shaped body, with white socks at the front.
-      const hindLegLeft = makeEllipsoid(dog, [-.70, .42, .18], [.42, .47, .57], mats.coatDark, 28);
-      hindLegLeft.rotation.z = -.10;
-      const hindLegRight = makeEllipsoid(dog, [.70, .42, .18], [.42, .47, .57], mats.coat, 28);
-      hindLegRight.rotation.z = .10;
-      makeEllipsoid(dog, [-.70, .15, .64], [.32, .21, .39], mats.white, 28);
-      makeEllipsoid(dog, [.70, .15, .64], [.32, .21, .39], mats.white, 28);
-
-      // Front legs are slim and short, with visible toe lines. The viewer-right leg has its own pivot for the wave.
-      const leftFront = new THREE.Group();
-      leftFront.position.set(-.50, 1.08, .82);
-      makeCylinder(leftFront, [0, -.34, 0], .14, .17, .72, mats.white, 24);
-      makeEllipsoid(leftFront, [0, -.72, .11], [.27, .18, .29], mats.white, 28);
-      addCurveTube(leftFront, [[-.11, -.79, .28], [-.10, -.84, .29]], .014, mats.coatDark, 6);
-      addCurveTube(leftFront, [[.02, -.80, .29], [.01, -.85, .30]], .014, mats.coatDark, 6);
-      dog.add(leftFront);
-
-      const rightFront = new THREE.Group();
-      rightFront.position.set(.50, 1.10, .84);
-      makeCylinder(rightFront, [0, -.34, 0], .14, .17, .72, mats.white, 24);
-      const wavingPaw = makeEllipsoid(rightFront, [0, -.72, .11], [.27, .18, .29], mats.white, 28);
-      wavingPaw.rotation.z = -.08;
-      addCurveTube(rightFront, [[-.10, -.79, .28], [-.09, -.84, .29]], .014, mats.coatDark, 6);
-      addCurveTube(rightFront, [[.03, -.80, .29], [.02, -.85, .30]], .014, mats.coatDark, 6);
-      dog.add(rightFront);
-
-      // Tail comes out on the viewer-right side and drops its white tip onto the bed edge.
-      const tail = new THREE.Group();
-      tail.position.set(.86, .93, .08);
-      addCurveTube(tail, [
-        [0, 0, .02], [.25, .03, .04], [.52, -.18, .06], [.73, -.43, .08], [.88, -.62, .10]
-      ], .21, mats.coatDark, 24);
-      addCurveTube(tail, [
-        [.88, -.62, .10], [1.04, -.68, .12], [1.18, -.61, .14]
-      ], .24, mats.white, 14);
-      makeEllipsoid(tail, [1.18, -.61, .14], [.27, .25, .24], mats.white, 18);
-      dog.add(tail);
-
-      // Pink harness: a wide Y on the chest, a body-hugging pink belly band, and gray only as trim/hardware.
-      const harness = new THREE.Group();
-       const bellyTrim = new THREE.Mesh(new THREE.TorusGeometry(.79, .085, 12, 48), mats.trim);
-       bellyTrim.rotation.x = Math.PI / 2;
-       bellyTrim.position.set(0, .70, -.08);
-      bellyTrim.scale.set(1.18, 1, .88);
-      bellyTrim.castShadow = true;
-      harness.add(bellyTrim);
-       const bellyBand = new THREE.Mesh(new THREE.TorusGeometry(.79, .075, 12, 48), mats.pink);
-       bellyBand.rotation.x = Math.PI / 2;
-       bellyBand.position.set(0, .70, -.015);
-      bellyBand.scale.set(1.18, 1, .88);
-      bellyBand.castShadow = true;
-      harness.add(bellyBand);
-      const addShoulderStrap = (x, rotationZ) => {
-        addBox(harness, [x, 1.43, .91], [.22, .76, .095], mats.trim, rotationZ);
-        addBox(harness, [x, 1.43, .98], [.145, .68, .11], mats.pink, rotationZ);
+      // Sample the same tapered bib across the torso and both moving shoulders.
+      const bibAt = (x, y) => {
+        const width = .075 + .34 * fade(y, -.18, .72);
+        const fringe = .032 * Math.sin(15 * y + 5 * x) + .016 * Math.sin(34 * y - 9 * x);
+        return (1 - fade(Math.abs(x) - width + fringe, -.06, .06)) * fade(y, -.28, -.12);
       };
-      addShoulderStrap(-.25, .58);
-      addShoulderStrap(.25, -.58);
-      addBox(harness, [0, 1.25, 1.04], [.30, .20, .08], mats.trim);
-      addBox(harness, [0, 1.25, 1.095], [.18, .10, .045], mats.pinkDark);
-      addBox(harness, [.56, .94, .91], [.18, .24, .07], mats.trim, -.08);
-      dog.add(harness);
+      loft(bodyGroup, [
+        [-.95, 0, 0, 0], [-.90, .78, .55, 0], [-.81, 1.02, .72, 0], [-.66, 1.11, .80, 0],
+        [-.44, 1.12, .83, -.01], [-.17, .99, .82, 0], [.13, .89, .82, .04], [.36, .81, .77, .05],
+        [.56, .71, .70, .07], [.82, .58, .55, -.02], [1.04, .44, .42, -.04], [1.18, 0, 0, -.04]
+      ], 80, (p, color, front) => {
+        const x = Math.abs(p.x), y = p.y;
+        const hip = fade(x, .48, .88) * (1 - fade(y, -.53, -.08)) * fade(front, .02, .52);
+        const sock = (1 - fade(y + .025 * Math.sin(p.x * 17), -.78, -.59)) * fade(front, .20, .60) * fade(x, .40, .69);
+        p.z += hip * (.20 + .32 * sock);
+        const bib = bibAt(p.x, y) * fade(front, .30, .62);
+        const neck = fade(y + .035 * front + .032 * Math.sin(p.x * 13), .62, .80);
+        color.copy(dye.coat).lerp(dye.white, Math.max(bib, sock, neck));
+      }, paleFur);
 
-      // Head width is 1.86 against a 2.16 body width (about .86), closer to a real seated dog.
+      // A buried, rounded shoulder, tapered wrist and splayed toes share one moving skin.
+      const frontLeg = (side) => {
+        const joint = new THREE.Group();
+        joint.position.set(side * .445, 1.19, .63);
+        dog.add(joint);
+        loft(joint, [
+          [-1.015, 0, 0, .35], [-.995, .19, .25, .35], [-.95, .267, .33, .35], [-.89, .272, .34, .34],
+          [-.832, .231, .28, .31], [-.77, .17, .193, .25], [-.675, .14, .153, .22], [-.53, .143, .155, .195],
+          [-.33, .17, .185, .15], [-.14, .224, .215, .105], [.06, .285, .24, .025], [.205, .293, .24, -.05],
+          [.34, .21, .20, -.15], [.43, 0, 0, -.22]
+        ], 40, (p, color) => {
+          const groove = (1 - fade(Math.abs(Math.abs(p.x) - .087), 0, .042)) * fade(p.z, .52, .63);
+          p.z -= groove * .026;
+          const sock = 1 - fade(p.y + side * p.x * .34 + .033 * Math.sin(p.x * 21 + side), -.02, .16);
+          p.x += side * .046 * fade(p.y, -.75, -.13) * (1 - fade(p.y, 0, .39));
+          const bib = bibAt(p.x + joint.position.x, p.y + joint.position.y - bodyGroup.position.y);
+          color.copy(dye.coat).lerp(dye.white, Math.max(bib, sock)).lerp(dye.earTip, groove * .53);
+        }, paleFur);
+        // Small pads on the underside become visible when the wrist turns toward us.
+        makeEllipsoid(joint, [0, -1, .28], [.119, .034, .098], mats.pad, 12).castShadow = false;
+        for (const x of [-.11, 0, .11]) {
+          const toe = makeEllipsoid(joint, [x, -.986, x ? .435 : .48], [.051, .025, .061], mats.pad, 10);
+          toe.rotation.x = -.24;
+          toe.castShadow = false;
+        }
+        return joint;
+      };
+      const leftFront = frontLeg(-1), rightFront = frontLeg(1);
+
+      // A single swept tail: thick at the hip, curved up at the end, with a feathered sock.
+      const tail = new THREE.Group();
+      tail.position.set(.79, .87, -.12);
+      dog.add(tail);
+      // Extend the open root behind the wag pivot so even a deep play bow covers it.
+      const tailPath = new THREE.CatmullRomCurve3([
+        [-.15, 0, 0], [.28, -.015, .05], [.62, -.23, .13], [.97, -.36, .19],
+        [1.24, -.29, .24], [1.39, -.08, .22], [1.37, .18, .15]
+      ].map(point => new THREE.Vector3(...point)));
+      const tailTube = new THREE.TubeGeometry(tailPath, 40, 1, 16, false);
+      const tailColors = [];
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40, center = tailPath.getPointAt(t);
+        const radius = (.255 - .123 * t) * Math.sqrt(1 - Math.max(0, (t - .89) / .11) ** 2);
+        for (let j = 0; j <= 16; j++) {
+          const k = i * 17 + j;
+          const p = new THREE.Vector3().fromBufferAttribute(tailTube.attributes.normal, k).multiplyScalar(radius).add(center);
+          tailTube.attributes.position.setXYZ(k, p.x, p.y, p.z);
+          dye.coat.clone().lerp(dye.white, fade(t + .024 * Math.sin(j * Math.PI / 2), .52, .76)).toArray(tailColors, k * 3);
+        }
+      }
+      skin(tail, tailTube, tailColors, paleFur);
+
+      // Flatten the strap section against the chest. The harness breathes with the body.
+      const harness = new THREE.Group();
+      harness.position.y = -bodyGroup.position.y;
+      bodyGroup.add(harness);
+      const strap = (points, closed = false) => {
+        const path = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), closed);
+        const tube = new THREE.TubeGeometry(path, 40, 1, 16, closed);
+        const colors = [];
+        for (let i = 0; i <= 40; i++) {
+          const center = path.getPointAt(i / 40), tangent = tube.tangents[i];
+          const across = new THREE.Vector3(center.x, 0, center.z - .04).cross(tangent).normalize();
+          const out = new THREE.Vector3().crossVectors(tangent, across);
+          for (let j = 0; j <= 16; j++) {
+            const k = i * 17 + j, a = j * Math.PI / 8, w = Math.sin(a);
+            const p = center.clone().addScaledVector(across, .108 * w).addScaledVector(out, .045 * Math.cos(a));
+            tube.attributes.position.setXYZ(k, p.x, p.y, p.z);
+            tube.attributes.uv.setXY(k, i / 10, j / 16);
+            const color = dye.pink.clone().lerp(dye.pinkBright, .78 - .48 * w * w);
+            color.lerp(dye.trim, fade(Math.abs(w), .80, .95)).toArray(colors, k * 3);
+          }
+        }
+        skin(harness, tube, colors, mats.pink);
+      };
+      strap(Array.from({ length: 12 }, (_, i) => {
+        const a = i * Math.PI / 6;
+        return [.98 * Math.sin(a), 1, .86 * Math.cos(a) + .02];
+      }), true);
+      for (const side of [-1, 1]) {
+        strap([[0, 1.07, .91], [.25 * side, 1.35, .89], [.48 * side, 1.57, .72], [.66 * side, 1.66, .38],
+          [.71 * side, 1.63, .04], [.67 * side, 1.49, -.36], [.45 * side, 1.22, -.69], [.27 * side, 1, -.80]]);
+      }
+      addBox(harness, [0, 1.13, .95], [.31, .235, .08], mats.buckle);
+      addBox(harness, [0, 1.13, .998], [.21, .15, .026], mats.trim);
+      addBox(harness, [0, 1.13, 1.016], [.136, .091, .024], mats.pinkDark);
+      for (const x of [-.127, .127]) makeEllipsoid(harness, [x, 1.13, .99], [.017, .017, .012], mats.white, 8).castShadow = false;
+
+      // A domed crown, tucked cheeks and a forward chin over the white collar.
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 2.52, .02);
-      const head = makeEllipsoid(headGroup, [0, 0, 0], [.93, 1.00, .88], mats.coat, 40);
-      head.rotation.z = -.015;
-      const crownPatch = makeEllipsoid(headGroup, [0, .42, -.48], [.70, .38, .18], mats.coatDark, 28);
-      crownPatch.rotation.z = -.025;
-      const muzzle = makeEllipsoid(headGroup, [0, -.25, .79], [.48, .30, .22], mats.muzzle, 32);
-      const nose = makeEllipsoid(headGroup, [0, -.16, 1.06], [.17, .13, .13], mats.nose, 24);
-      nose.rotation.x = -.08;
-      const noseHighlight = makeEllipsoid(headGroup, [-.045, -.20, 1.17], [.035, .028, .022], mats.white, 12);
-      noseHighlight.castShadow = false;
+      loft(headGroup, [
+        [-.91, 0, 0, .32], [-.81, .36, .40, .30], [-.62, .66, .665, .175], [-.36, .83, .815, .066],
+        [-.09, .895, .88, .009], [.205, .89, .868, -.01], [.46, .83, .80, -.017], [.68, .715, .695, -.025],
+        [.865, .55, .538, -.03], [.995, .31, .30, -.037], [1.045, 0, 0, -.04]
+      ], 64, (p, color, front) => {
+        const snout = Math.hypot(p.x / .49, (p.y + .285) / .36);
+        const mask = (1 - fade(snout, .73, 1.12)) * fade(front, .25, .72);
+        p.z += .065 * mask;
+        color.copy(dye.coat).lerp(dye.crown, fade(p.y - .12 * p.z, .47, .91)).lerp(dye.muzzle, mask);
+      });
+      const muzzle = makeEllipsoid(headGroup, [0, -.26, .764], [.436, .30, .322], mats.muzzle, 40);
+      const nose = makeEllipsoid(headGroup, [0, -.16, 1.044], [.166, .13, .139], mats.nose, 28);
+      const muzzleHeight = muzzle.scale.y, noseHeight = nose.scale.y;
+      // Shallow paraboloid over the painted mask; round the nose into a soft triangle.
+      for (const mesh of [muzzle, nose]) {
+        const pos = mesh.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          if (mesh === muzzle) {
+            const z = pos.getZ(i);
+            if (z > 0) pos.setZ(i, z * z);
+          } else pos.setX(i, pos.getX(i) * (1 + .34 * pos.getY(i)));
+        }
+        mesh.geometry.computeVertexNormals();
+      }
+      const shine = new THREE.MeshBasicMaterial({ color: 0xfdfaff });
+      makeEllipsoid(nose, [-.30, .45, .845], [.19, .115, .055], shine, 12).castShadow = false;
 
-      // A small mouth keeps the narrow gray-white muzzle delicate.
-      addCurveTube(headGroup, [[0, -.29, 1.14], [0, -.39, 1.17]], .014, mats.nose, 8);
-       addCurveTube(headGroup, [[0, -.39, 1.17], [-.10, -.45, 1.17], [-.17, -.42, 1.16]], .014, mats.nose, 8);
-       addCurveTube(headGroup, [[0, -.39, 1.17], [.10, -.45, 1.17], [.17, -.42, 1.16]], .014, mats.nose, 8);
+      // Local coordinates keep the smile and whiskers on the snout during a yawn.
+      const onSnout = (x, y) => [x, y, 1.012 - x * x - y * y];
+      addCurveTube(muzzle, [onSnout(0, -.05), onSnout(0, -.21), onSnout(0, -.36)], .034, mats.eyeLine, 6);
+      const whiskers = [];
+      for (const s of [-1, 1]) {
+        addCurveTube(muzzle, [onSnout(0, -.36), onSnout(s * .17, -.50), onSnout(s * .32, -.49), onSnout(s * .41, -.38)], .036, mats.eyeLine, 10);
+        for (const y of [-.16, -.35]) whiskers.push(...onSnout(s * .55, y), s * 1.25, y * 1.65 + .22, .52);
+      }
+      const lines = new THREE.BufferGeometry();
+      lines.setAttribute('position', new THREE.Float32BufferAttribute(whiskers, 3));
+      muzzle.add(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ color: 0x664441, transparent: true, opacity: .48 })));
 
-       const tongue = makeEllipsoid(headGroup, [0, -.47, 1.13], [.095, .045, .035], mats.pink, 18);
+       const tongue = makeEllipsoid(headGroup, [0, -.47, 1.02], [.086, .054, .038], mats.tongue, 18);
        tongue.visible = false;
        tongue.castShadow = false;
 
@@ -1045,49 +1190,64 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
        eggItems.gold = goldPaw;
        headGroup.add(eggGroup);
 
-       const eyeGroups = {};
+      // One shared corneal layer: a diffuse window reflection and two sharp catchlights.
+      const glints = texture(64, (ctx) => {
+        const glow = ctx.createRadialGradient(21, 19, 2, 21, 19, 17);
+        glow.addColorStop(0, 'rgba(255,250,247,.82)');
+        glow.addColorStop(1, 'rgba(255,250,247,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 64, 64);
+        ctx.fillStyle = '#fff';
+        for (const [x, y, r] of [[21, 19, 5.6], [42, 41, 3.1]]) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      });
+      const cornea = new THREE.MeshBasicMaterial({ map: glints, transparent: true, depthWrite: false });
+      const eyeGroups = {};
       const createEye = (name, x) => {
         const group = new THREE.Group();
-        group.position.set(x, .16, .77);
-        const eye = makeEllipsoid(group, [0, 0, 0], [.20, .17, .135], mats.eye, 28);
-        const glint = makeEllipsoid(group, [-.065, .075, .12], [.055, .055, .034], mats.white, 14);
-        const glintSmall = makeEllipsoid(group, [.045, -.045, .12], [.026, .026, .020], mats.white, 12);
-        const upperLid = addCurveTube(group, [[-.17, .145, .14], [0, .17, .15], [.17, .145, .14]], .013, mats.eyeLine, 8);
-        glint.castShadow = false;
-        glintSmall.castShadow = false;
-        upperLid.castShadow = false;
-        group.userData.eye = eye;
-        group.userData.glint = glint;
+        group.position.set(x, .145, .784);
+        const eye = makeEllipsoid(group, [0, 0, 0], [.20, .17, .135], mats.eye, 32);
+        const { position, uv } = eye.geometry.attributes;
+        for (let i = 0; i < position.count; i++) uv.setXY(i, .5 + .5 * position.getX(i), .5 + .5 * position.getY(i));
+        const reflection = new THREE.Mesh(eye.geometry, cornea);
+        reflection.scale.setScalar(1.012);
+        eye.add(reflection);
+        addCurveTube(group, [[-.19, .041, .03], [-.14, .12, .04], [0, .168, .04], [.14, .12, .04], [.19, .041, .03]], .016, mats.eyeLine, 16);
         headGroup.add(group);
         eyeGroups[name] = group;
       };
       createEye('left', -.35);
       createEye('right', .35);
 
-       const ears = {};
-       const createEar = (name, x, rotationZ) => {
-         const group = new THREE.Group();
-         group.position.set(x, .34, .50);
-         group.rotation.z = rotationZ;
-         group.rotation.y = x < 0 ? .16 : -.16;
-         const side = x < 0 ? 1 : -1;
-         const outer = makePanel([[-.27, .31], [.25, .27], [.16, -.38], [.01, -.57], [-.16, -.43]], .19, mats.coat);
-         const inner = makePanel([[-.15, .19], [.14, .16], [.09, -.25], [.01, -.40], [-.09, -.29]], .045, mats.earInner);
-         const tip = makePanel([[-.09, -.28], [.09, -.29], [.16, -.38], [.01, -.57], [-.16, -.43]], .065, mats.coatDark);
-        outer.scale.x = side;
-        inner.scale.x = side;
-        tip.scale.x = side;
-        inner.position.z = .16;
-        tip.position.z = .19;
-        group.userData.outer = outer;
-        group.userData.inner = inner;
-        group.userData.tip = tip;
-        group.add(outer, inner, tip);
+      const ears = {};
+      const createEar = (name, side) => {
+        const group = new THREE.Group();
+        // Pivot inside the temple. The high fold rolls forward into a tapered flap.
+        group.position.set(side * .63, .58, .235);
+        loft(group, [
+          [-.73, 0, 0, .245], [-.707, .046, .034, .252], [-.62, .108, .064, .26],
+          [-.435, .185, .093, .25], [-.245, .254, .119, .21], [-.125, .293, .15, .167],
+          [-.025, .298, .175, .115], [.115, .249, .19, .035], [.235, .166, .148, -.04],
+          [.292, .087, .086, -.077], [.31, 0, 0, -.09]
+        ], 36, (p, color, front) => {
+          const x = side * p.x, y = p.y;
+          const rise = (y + .73) / 1.04;
+          p.x += side * (.45 - .48 * rise * rise - .085 * (1 - fade(rise, 0, .40)));
+          const crease = Math.hypot((x + .18 + .14 * y) / .067, (y + .17) / .185);
+          const inner = (1 - fade(crease, .28, 1)) * fade(front, .22, .62);
+          p.z -= .18 * x + .033 * inner;
+          const tip = 1 - fade(y - .24 * x, -.56, -.17);
+          color.copy(dye.coat).lerp(dye.crown, .32 * fade(y, .04, .28))
+            .lerp(dye.earInner, inner).lerp(dye.earTip, tip);
+        });
         headGroup.add(group);
         ears[name] = group;
       };
-       createEar('left', -.78, -.48);
-       createEar('right', .78, .48);
+      createEar('left', -1);
+      createEar('right', 1);
       dog.add(headGroup);
 
        const idleMotionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1258,9 +1418,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
            idlePose.headX = -.10 * wave;
            idlePose.muzzleY = 1 + .18 * wave;
          } else if (idleAction.type === 'lick') {
-           idlePose.tongue = p > .2 && p < .82;
-           tongue.position.x = Math.sin(p * Math.PI * 2) * .09;
-           tongue.position.y = -.47 + wave * .05;
+            idlePose.tongue = p > .2 && p < .82;
+            const reach = fade(wave, .60, 1);
+            tongue.position.x = Math.sin(p * Math.PI * 2) * .09;
+            tongue.position.y = -.43 + reach * .22;
+            tongue.position.z = 1.015 + reach * .17;
          } else if (idleAction.type === 'singleEar') {
            if (idleAction.side < 0) idlePose.earLeft = wave * .34;
            else idlePose.earRight = wave * -.34;
@@ -1282,8 +1444,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
            reactionPose.dogY = wave * .36;
            reactionPose.dogScaleY = p < .16 ? lerp(1, .86, p / .16) : p < .78 ? 1.055 : lerp(1.055, 1, (p - .78) / .22);
            reactionPose.dogScaleX = 1 + (1 - reactionPose.dogScaleY) * .34;
-           reactionPose.dogScaleZ = 1 + (1 - reactionPose.dogScaleY) * .22;
-           reactionPose.rightFrontZ = p < .25 ? lerp(0, .62, p / .25) : p < .78 ? .62 + Math.sin((p - .25) / .53 * Math.PI * 4) * .19 : lerp(.62, 0, (p - .78) / .22);
+            reactionPose.dogScaleZ = 1 + (1 - reactionPose.dogScaleY) * .22;
+            reactionPose.rightFrontX = -.65 * wave;
+            reactionPose.rightFrontZ = p < .25 ? lerp(0, .62, p / .25) : p < .78 ? .62 + Math.sin((p - .25) / .53 * Math.PI * 4) * .19 : lerp(.62, 0, (p - .78) / .22);
          } else if (reaction.type === 'spin') {
            reactionPose.dogY = wave * .22;
            reactionPose.dogSpin = p * Math.PI * 2;
@@ -1336,8 +1499,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
            reactionPose.muzzleY = 1 + .14 * wave;
          } else if (reaction.type === 'highFive') {
            const lift = p < .25 ? smooth(p / .25) : p < .7 ? 1 : smooth((1 - p) / .3);
-           reactionPose.rightFrontZ = -.98 * lift;
-           reactionPose.rightFrontX = .10 * lift;
+            reactionPose.rightFrontZ = .55 * lift;
+            reactionPose.rightFrontX = -1.32 * lift;
            reactionPose.dogY = .08 * lift;
          }
          if (p >= 1) {
@@ -1448,16 +1611,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
          const earJitter = idleMotionAllowed ? Math.sin(elapsed * 3.1) * .012 : 0;
          const earPress = petting && style.ears ? .20 : 0;
-         ears.left.rotation.z = lerp(ears.left.rotation.z, -.48 - earPress - earJitter + reactionPose.earLeft + idlePose.earLeft, .13);
-         ears.right.rotation.z = lerp(ears.right.rotation.z, .48 + earPress + earJitter + reactionPose.earRight + idlePose.earRight, .13);
+         ears.left.rotation.z = lerp(ears.left.rotation.z, earPress - earJitter + reactionPose.earLeft + idlePose.earLeft, .13);
+         ears.right.rotation.z = lerp(ears.right.rotation.z, -earPress + earJitter + reactionPose.earRight + idlePose.earRight, .13);
          ears.left.scale.y = lerp(ears.left.scale.y, petting && style.ears ? .90 : 1, .12);
          ears.right.scale.y = lerp(ears.right.scale.y, petting && style.ears ? .90 : 1, .12);
 
-         muzzle.scale.y = lerp(muzzle.scale.y, .30 * reactionPose.muzzleY * idlePose.muzzleY, .18);
-         nose.scale.y = lerp(nose.scale.y, .13 / Math.max(1, reactionPose.muzzleY * idlePose.muzzleY * .92), .18);
+          const mouthStretch = reactionPose.muzzleY * idlePose.muzzleY;
+          muzzle.scale.y = lerp(muzzle.scale.y, muzzleHeight * mouthStretch, .18);
+          nose.scale.y = lerp(nose.scale.y, noseHeight / Math.max(1, mouthStretch * .92), .18);
          const tongueVisible = reactionPose.tongue || idlePose.tongue;
          tongue.visible = tongueVisible;
-         if (!tongueVisible) { tongue.position.x = 0; tongue.position.y = -.47; }
+          if (!tongueVisible) tongue.position.set(0, -.47, 1.02);
          sneezeBits.forEach((bit, index) => {
            bit.visible = reactionPose.sneeze > 0;
            if (reactionPose.sneeze > 0) {
