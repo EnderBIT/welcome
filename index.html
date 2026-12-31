@@ -382,9 +382,94 @@
       .fenfen-photo-button, .fenfen-paw-badge, .fenfen-photo-button.is-patted, .fenfen-paw-stamp, .fenfen-heart-particle { animation: none !important; }
       .fenfen-paw-stamp, .fenfen-heart-particle { display: none !important; }
       .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transition: opacity .2s ease, transform .2s ease !important; }
-    }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 15px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; color: #f8f2e7; text-decoration: none; font-size: 14px; }
-</style>
+     }
+     .back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 15px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; color: #f8f2e7; text-decoration: none; font-size: 14px; }
+     :root { --muted: #5c6860; --terracotta: #b85a38; --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); }
+     button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+     .btn, .mini-button, .tl-card, .tools-entry, .dest-card, .mood-button, .filter, .choice-card, .photo-button, .child-card, .back-link, .collapse-button, .check, .house-button, .envelope, .chord-card, .modal-close {
+       transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+     }
+     .btn, .mini-button, .filter, .check, .btn.small { min-height: 44px; min-width: 44px; }
+     .check { width: 44px; height: 44px; }
+     .select, .input { min-height: 48px; font-size: 16px; }
+     .btn:active, .mini-button:active, .tools-entry:active, .mood-button:active, .filter:active, .choice-card:active, .photo-button:active, .child-card:active, .back-link:active, .collapse-button:active, .check:active, .house-button:active, .envelope:active, .chord-card:active, .modal-close:active { transform: scale(.97); }
+     .tl-card:active, .dest-card:active { transform: scale(.985); }
+     .tl-card { position: relative; padding-right: 38px; }
+     .tl-card::after { content: "›"; position: absolute; top: 50%; right: 12px; color: var(--muted); font-size: 25px; line-height: 1; transform: translateY(-50%); }
+     .tl-card .tl-meta { min-width: 0; padding-right: 4px; }
+     .frag-paw { transition: transform 250ms var(--ease-out), opacity 250ms var(--ease-out), filter 250ms var(--ease-out); }
+     .fragment-drop { animation: dropIn 260ms var(--ease-out) both; }
+     @keyframes dropIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+     .toast { bottom: calc(16px + env(safe-area-inset-bottom)); pointer-events: none; opacity: 0; font-size: 14px; transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out); }
+     .toast.show { opacity: 1; }
+     .fenfen-paw-badge { animation: none; opacity: .86; background: rgba(23,63,59,.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+     .fenfen-bubble { left: 12px; right: auto; text-align: left; transform: translateY(-8px) scale(.96); transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out); animation: none; }
+     .fenfen-bubble::after { left: 24px; transform: rotate(45deg); }
+     .fenfen-bubble.show { transform: translateY(0) scale(1); animation: none; }
+     body.modal-open { overflow: hidden; }
+     .modal-backdrop { display: flex; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms; }
+     .modal-backdrop.show { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }
+     .modal-backdrop.show.closing { opacity: 0; pointer-events: none; transition-delay: 0s; }
+     .modal { overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; opacity: 0; transform: translateY(14px) scale(.97); animation: none; transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
+     .modal-backdrop.show .modal { opacity: 1; transform: translateY(0) scale(1); }
+     .modal-backdrop.closing .modal { opacity: 0; transform: translateY(14px) scale(.97); transition-duration: 180ms; }
+     #modalContent > * { animation: rise 300ms var(--ease-out) both; }
+     #modalContent > :nth-child(2) { animation-delay: 40ms; }
+     #modalContent > :nth-child(3) { animation-delay: 80ms; }
+     #modalContent > :nth-child(4) { animation-delay: 120ms; }
+     body[data-page="tools"] .hero { padding: 16px 0 22px; }
+     body[data-page="tools"] .hero-copy { margin-top: 0 !important; }
+     body[data-page="tools"] .hero-copy h1 { font-size: 28px; }
+     body[data-page="tools"] .section-kicker { display: none; }
+     .day-card:hover, .dest-card:hover, .photo-button:hover img, .house-button:hover svg, .envelope:hover { transform: none; }
+     .mini-button:hover { background: transparent; }
+     .btn:hover { background: var(--green); }
+     .btn.terracotta:hover { background: var(--terracotta); }
+     .nav-bar a:hover { background: transparent; }
+     .photo-placeholder:hover { border-color: #bca898; color: var(--muted); }
+     @media (hover: hover) and (pointer: fine) {
+       .house-button:hover svg { transform: translateY(-5px); }
+       .day-card:hover { transform: translateY(-2px); border-color: var(--terracotta); }
+       .dest-card:hover { transform: translateY(-2px); }
+       .photo-button:hover img { transform: scale(1.04); }
+       .envelope:hover { transform: rotate(-1deg); }
+     }
+     @media (hover: none), (pointer: coarse) {
+       .house-button:hover svg, .day-card:hover, .dest-card:hover, .photo-button:hover img, .envelope:hover { transform: none; }
+     }
+     @media (max-width: 640px) {
+       .hero { padding: 14px 0 20px; }
+       .hero-grid { gap: 0; margin-top: 4px; }
+       .house-button svg { width: 32%; max-height: 80px; }
+       .hero-copy h1 { font-size: 29px; }
+       .hero-copy p { margin-top: 8px; font-size: 14px; }
+       .hero-photo { margin-top: 10px; }
+       .hero-photo img { aspect-ratio: 16 / 10; }
+       .hero-photo figcaption { display: none; }
+       .guide-copy { margin-top: 7px !important; font-size: 13px !important; }
+       main { padding-top: 16px; }
+       .section-card { padding: 18px; }
+       .sound-bar { gap: 8px; margin-top: 11px; }
+       .sound-bar .sound-toggle { flex: 1 1 0; width: auto; min-width: 0; min-height: 44px; padding: 7px 8px; font-size: 13px; line-height: 1.25; }
+       .fragment-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 12px; }
+       .frag-paws { margin-bottom: 0; flex: 0 0 auto; }
+       .frag-text { flex: 1; line-height: 1.35; }
+       .frag-paw { font-size: 18px; }
+     }
+     .sound-bar { display: flex; flex-wrap: nowrap; gap: 8px; }
+     .sound-bar .sound-toggle { flex: 1 1 0; min-height: 44px; min-width: 0; width: auto; }
+     .sound-bar .sound-status { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+     @media (prefers-reduced-motion: reduce) {
+       .btn:active, .mini-button:active, .tools-entry:active, .mood-button:active, .filter:active, .choice-card:active, .photo-button:active, .child-card:active, .back-link:active, .collapse-button:active, .check:active, .house-button:active, .envelope:active, .chord-card:active, .modal-close:active, .tl-card:active, .dest-card:active { transform: none !important; }
+       .modal-backdrop, .modal-backdrop.show, .modal-backdrop.show.closing { transition: opacity 180ms ease !important; }
+       .modal, .modal-backdrop.show .modal, .modal-backdrop.closing .modal { opacity: 1; transform: none; transition: opacity 180ms ease !important; }
+       #modalContent > * { animation: none !important; opacity: 1; transform: none; }
+       .toast, .toast.show { transform: translate(-50%, 0); transition: opacity 180ms ease !important; }
+       .fragment-drop { animation: none !important; opacity: 1; transform: none; }
+       .fenfen-bubble, .fenfen-bubble.show { animation: none !important; transform: translateY(0) scale(1); transition: opacity 180ms ease !important; }
+       .fenfen-paw-stamp, .fenfen-heart-particle { display: block !important; animation: none !important; opacity: .7; }
+     }
+ </style>
 </head>
 <body data-page="index">
   <a class="skip-link" href="#todaySection">跳到今天这一格</a>
@@ -423,8 +508,8 @@
           <p class="guide-copy">粉粉说：“汪，慢慢来，我陪你。”</p>
           
           <div class="sound-bar" aria-label="音乐与音效">
-            <button class="mini-button sound-toggle mute-prominent" id="muteToggle" type="button" aria-pressed="false">🔊 声音开 · 点我静音</button>
-            <button class="mini-button sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♪ 背景音乐：关</button>
+             <button class="mini-button sound-toggle mute-prominent" id="muteToggle" type="button" aria-pressed="false">🔊 声音开 · 点我静音</button>
+             <button class="mini-button sound-toggle" id="bgmToggle" type="button" aria-pressed="true">♪ 背景音乐：开</button>
             <span class="sound-status" id="soundStatus" aria-live="polite">默认有声：背景音乐会自动陪着你，不想听点静音。</span>
           </div>
           <div class="fragment-bar" id="fragmentProgress" aria-live="polite"></div>
@@ -455,7 +540,7 @@
     </div>
   </footer>
   
-  <div id="modalBackdrop" class="modal-backdrop" role="presentation">
+  <div id="modalBackdrop" class="modal-backdrop" role="presentation" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button id="modalClose" class="modal-close" type="button" aria-label="关闭弹窗">×</button>
       <div id="modalContent"></div>
@@ -701,18 +786,48 @@ window.__REVEAL = 'PGRpdiBjbGFzcz0ic2VjdGlvbi1oZWFkaW5nIj48ZGl2PjxzcGFuIGNsYXNzP
         (n >= 6 ? '，特别内容解锁啦，往下翻看看。' : '，集齐 6 个有惊喜。') + '</span></div>';
     }
 
+    let modalTrigger = null;
+    let modalCloseTimer = null;
     function openModal(html) {
-      $('#modalContent').innerHTML = html;
-      $('#modalBackdrop').classList.add('show');
-      $('#modalClose').focus();
+      const backdrop = $('#modalBackdrop');
+      const content = $('#modalContent');
+      const close = $('#modalClose');
+      if (!backdrop || !content || !close) return;
+      clearTimeout(modalCloseTimer);
+      const active = document.activeElement;
+      modalTrigger = active && active !== document.body && typeof active.focus === 'function' ? active : null;
+      content.innerHTML = html;
+      backdrop.classList.remove('closing');
+      backdrop.setAttribute('aria-hidden', 'false');
+      backdrop.classList.add('show');
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        if (backdrop.classList.contains('show') && !backdrop.classList.contains('closing')) close.focus();
+      });
     }
+    function closeModal() {
+      const backdrop = $('#modalBackdrop');
+      if (!backdrop || !backdrop.classList.contains('show') || backdrop.classList.contains('closing')) return;
+      backdrop.classList.add('closing');
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        backdrop.classList.remove('show', 'closing');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        const trigger = modalTrigger || document.querySelector('#todayCard [data-open-day]');
+        modalTrigger = null;
+        const content = $('#modalContent');
+        if (content) content.innerHTML = '';
+        if (trigger && document.contains(trigger) && typeof trigger.focus === 'function') trigger.focus({ preventScroll: true });
+      }, 180);
+    }
+
     function imageTag(src, alt, className = 'modal-photo') {
       return '<img class="' + className + '" src="' + assetUrl(src) + '" loading="lazy" alt="' + escapeHtml(alt) + '">';
     }
     function openPhotoModal(button) {
       openModal('<h3 id="modalTitle">' + escapeHtml(button.dataset.photoTitle) + '</h3><p class="modal-meta">点击照片查看大图</p>' + imageTag(button.dataset.photoSrc, button.dataset.photoAlt));
     }
-    function closeModal() { $('#modalBackdrop').classList.remove('show'); }
     function renderCouponDots() { return ''; }
     function songModal(item) {
       return '<h3 id="modalTitle">' + escapeHtml(item.title) + '</h3><p class="modal-meta">今日一首 · ' + escapeHtml(item.style) + '</p>' +
@@ -949,6 +1064,13 @@ window.__REVEAL = 'PGRpdiBjbGFzcz0ic2VjdGlvbi1oZWFkaW5nIj48ZGl2PjxzcGFuIGNsYXNzP
     function renderSoundToggles() {
       const mute = $('#muteToggle'); if (!mute) return;
       mute.textContent = soundMuted ? '🔇 已静音 · 点我恢复' : '🔊 声音开 · 点我静音';
+      mute.setAttribute('aria-pressed', soundMuted ? 'true' : 'false');
+      const bgm = $('#bgmToggle');
+      if (bgm) {
+        const bgmOn = !!bgmTimer || (bgmWanted && !soundMuted);
+        bgm.textContent = bgmOn ? '♪ 背景音乐：开' : '♪ 背景音乐：关';
+        bgm.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+      }
       mute.setAttribute('aria-pressed', soundMuted ? 'true' : 'false');
     }
     function setMuted(muted) {
